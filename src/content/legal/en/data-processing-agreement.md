@@ -21,7 +21,7 @@ Only the people who work on lume can reach the data, only when it's needed to gi
 | Measure | How |
 | --- | --- |
 | Encryption in transit | Every connection to lume is encrypted, with TLS 1.2 or later |
-| Access by key | Our server takes only two kinds of connection from outside: Cloudflare's, which serves lume's addresses, and the one that administers the server, which needs a key |
+| Access by key | Our server takes only two kinds of connection from outside: Cloudflare's, which serves lume's addresses, and the one used to administer the server, which needs a key |
 | Backups | Continuous, in the European Union, kept 7 days, to recover the data if something fails |
 
 ## Other services
