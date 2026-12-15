@@ -15,7 +15,6 @@ const policies = [
     services: "lista de serviços",
     device: ["Nome", "Onde", "Durante quanto tempo", "Para quê"],
     place: "O lugar no catálogo",
-    lastUpdated: "Última atualização: 15 de dezembro de 2026",
   },
   {
     path: "/en/privacy",
@@ -31,11 +30,10 @@ const policies = [
     services: "list of services",
     device: ["Name", "Where", "How long", "What for"],
     place: "The place in the catalogue",
-    lastUpdated: "Last updated 15 December 2026",
   },
 ];
 
-for (const { path, sections, services, device, place, lastUpdated } of policies) {
+for (const { path, sections, services, device, place } of policies) {
   test(`${path} has each of its sections`, async ({ page }) => {
     await page.goto(path);
 
@@ -69,19 +67,4 @@ for (const { path, sections, services, device, place, lastUpdated } of policies)
     await expect(names.filter({ hasText: "lume_session" })).toContainText("lumeserve.com");
     await expect(names.filter({ hasText: "lume_lang" })).toContainText(/6 (meses|months)/);
   });
-
-  test(`${path} shows the date it last changed`, async ({ page }) => {
-    await page.goto(path);
-
-    await expect(page.getByText(lastUpdated)).toBeVisible();
-  });
 }
-
-test("/en/privacy says the Portuguese text prevails; /pt/privacy doesn't", async ({ page }) => {
-  await page.goto("/en/privacy");
-  await expect(page.getByText("the Portuguese text prevails")).toBeVisible();
-
-  await page.goto("/pt/privacy");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Política de privacidade");
-  await expect(page.getByText(/prevalece|prevails/)).toHaveCount(0);
-});

@@ -19,6 +19,7 @@ src/
     legal/                    the texts, one Markdown file per text and language (see texts.md)
     legal.ts                  each language's text pages, refusing a text missing in one language or with a different `updated` in each
     tables.ts                 the rehype plugin that lets a text's table scroll within itself
+    provider.ts               the remark plugin that writes the provider's fields into a text (see texts.md)
   provider.ts                 who lume is, read by every text (see texts.md)
   i18n/                       the site's own words, pt.ts and en.ts, checked against each other by the type check; index.ts, the languages, dates and a page's address
   styles/                     the global styles, every value a token

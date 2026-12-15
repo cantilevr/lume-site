@@ -28,7 +28,8 @@ Portuguese and English. What each must hold is in `lume-backlog`'s Legal and com
   company exists; a natural person's aren't published. A text writes them as `{provider.name}` and the
   like, in its words or its links' addresses (`mailto:{provider.contact}`); a remark plugin,
   `src/content/provider.ts`, fills them in and fails the build on a field the provider doesn't have.
-  Changing the provider, when lume's company is set up, is one file and a new `updated`. Its values are
+  Changing the provider, when lume's company is set up, is one file and a new `updated` in every
+  text: Astro caches a rendered text until its file changes, and the plugin's values don't count. Its values are
   the user's, given in the task that writes them; they're never guessed. Until the company exists, the
   provider is the user as a natural person (doc-20, The company).
 - **Links between texts** are written as the slug, `[list of services](services)`, and resolve within
