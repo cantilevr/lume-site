@@ -1,13 +1,14 @@
 import { unified } from "@astrojs/markdown-remark";
 import sitemap from "@astrojs/sitemap";
 import { defineConfig } from "astro/config";
+import { fillProvider } from "./src/content/provider";
 import { wrapTables } from "./src/content/tables";
 
 export default defineConfig({
   site: "https://lumeserve.com",
   output: "static",
   build: { format: "preserve", inlineStylesheets: "never" },
-  markdown: { processor: unified({ rehypePlugins: [wrapTables] }) },
+  markdown: { processor: unified({ remarkPlugins: [fillProvider], rehypePlugins: [wrapTables] }) },
   integrations: [
     sitemap({
       i18n: { defaultLocale: "pt", locales: { pt: "pt", en: "en" } },

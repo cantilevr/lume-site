@@ -1,0 +1,66 @@
+---
+title: Privacy policy
+description: What lume does with the personal data of its customers and of the people who browse its customers' public pages.
+updated: 2026-12-15
+---
+
+This policy says what lume does with the personal data of its customers, the people who use Console, and of the people who browse its customers' public pages, such as a seller's catalogue. For this data, we are the controller. The data a customer keeps in lume about its own customers and staff is the customer's, and the data processing agreement governs it.
+
+## Who we are
+
+lume is provided by {provider.name}. For anything about your personal data, write to [{provider.contact}](mailto:{provider.contact}).
+
+## What we hold, and why
+
+We hold only what we need to give you lume:
+
+| Data | Whose | What for | Legal basis |
+| --- | --- | --- | --- |
+| Name, email, Google account, and the sessions signed in, with each one's browser | Customers | Signing in to Console, and invitations to an account | Performing the contract |
+| The business's details: name, logo, address, WhatsApp contact | Customers | Shown publicly to buyers; personal data when the customer is a sole trader | Performing the contract |
+| IP address, browser | Whoever opens a customer's public page | Serving the pages; kept only in Cloudflare's own retention, never in our logs or our error reports | Our legitimate interest in serving the pages and protecting them |
+
+## How long
+
+| Data | Kept |
+| --- | --- |
+| The account and the business's details | While the account is open; deleted 30 days after it closes |
+| Sessions, with each one's browser | 30 days after the session ends |
+| Sign-in links, sent by email | A day after being used, cancelled or expired |
+| Backups | 7 days, so what we delete is gone from them within a week |
+
+The IP address and browser of whoever opens a public page are kept only as long as Cloudflare keeps them.
+
+## Who receives it
+
+The services we use to give you lume receive the data they need for it, and only that. The [list of services](services) says which they are, what each receives, and where. We don't sell personal data.
+
+## What's kept on your device
+
+None of this asks for your consent: each is needed for what you asked of us. None tracks you or measures what you do.
+
+| Name | Where | How long | What for |
+| --- | --- | --- | --- |
+| `lume_session` | A Console cookie, sent to every lumeserve.com address | Until the session ends, or 30 days unused | Keeping you signed in |
+| `sidebar_state` | A Console cookie | 7 days | Remembering whether you left the sidebar open or closed |
+| `lume.lastAccount` | The browser's storage, in Console | Until you clear it | Opening Console in the last account you used |
+| `lume.language` | The browser's storage, in Console | Until you clear it | Remembering the language you picked |
+| `lume_lang` | A catalogue's cookie | 6 months | Remembering the language you picked; set only when you pick one |
+| The place in the catalogue | The tab's storage, in a catalogue | While the tab is open | Going back to the same place in the catalogue |
+
+## Your rights
+
+| Right | What you can ask |
+| --- | --- |
+| Access | To know what data of yours we hold, and a copy of it |
+| Correction | That we correct data that's wrong or incomplete |
+| Erasure | That we delete your data |
+| Restriction | That we stop using it while a question about it is settled |
+| Portability | The data you gave us, in a format another service can read |
+| Objection | That we stop using it on the basis of our legitimate interest |
+
+To use any of them, write to [{provider.contact}](mailto:{provider.contact}). We answer within a month. If you think we don't handle your data well, you can complain to Portugal's data protection authority, the Comissão Nacional de Proteção de Dados (CNPD).
+
+## Changes
+
+When this policy changes, we publish it here, with the date it was last updated.
