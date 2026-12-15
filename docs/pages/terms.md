@@ -7,9 +7,9 @@ Made of `LegalText`, from `src/content/legal/{pt,en}/terms.md` (see `patterns/te
 
 ## What it holds
 
-An introduction: the terms are the contract with each customer, the business or sole trader that uses lume, and
-using lume accepts them, as Console's sign-in says. The party is "the customer" ("o cliente"), as in
-the data processing agreement, which is part of them. Then, each a `##` section:
+An introduction: the terms are the contract with each customer, the business or sole trader that
+uses lume, and using lume accepts them, as Console's sign-in says. The party is "the customer" ("o
+cliente"), as in the data processing agreement, which is part of them. Then, each a `##` section:
 
 | Section, English | Section, Portuguese | Holds |
 |---|---|---|
@@ -30,7 +30,7 @@ Closing an account and exporting its data aren't built, so both are on request t
 | Part | English | Portuguese |
 |---|---|---|
 | Title | Terms of service | Termos de serviço |
-| Description | The contract between lume and each business that uses it. | O contrato entre o lume e cada empresa ou empresário em nome individual que o usa. |
+| Description | The contract between lume and each business or sole trader that uses it. | O contrato entre o lume e cada empresa ou empresário em nome individual que o usa. |
 
 The body is in `src/content/legal/{pt,en}/terms.md`.
 

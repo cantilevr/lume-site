@@ -24,7 +24,7 @@ O cliente:
 
 - Só coloca no lume conteúdo lícito, e que tem o direito de publicar.
 - Nunca vende nem disponibiliza bebidas alcoólicas a menores de 18 anos, como exige o Decreto-Lei n.º 50/2013, de 16 de abril, na sua redação atual.
-- Garante que o que publica sobre bebidas alcoólicas cumpre as regras do Código da Publicidade sobre o álcool (artigo 17.º): por exemplo, não se dirigir a menores nem incentivar o consumo excessivo.
+- Garante que o que publica sobre bebidas alcoólicas cumpre as regras do Código da Publicidade sobre o álcool (artigo 17.º): por exemplo, não se dirige a menores nem incentiva o consumo excessivo.
 - Só deixa a sua própria equipa entrar na sua conta.
 
 ## Dados pessoais
