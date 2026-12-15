@@ -51,6 +51,6 @@ test("/en/services says the Portuguese text prevails; /pt/services doesn't", asy
   await expect(page.getByText("the Portuguese text prevails")).toBeVisible();
 
   await page.goto("/pt/services");
-  await expect(page.getByText("Última atualização: 15 de dezembro de 2026")).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Lista de serviços");
   await expect(page.getByText(/prevalece|prevails/)).toHaveCount(0);
 });

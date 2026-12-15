@@ -14,18 +14,7 @@
     margin: 0;
   }
 
-  div :global(h2) {
-    margin: 0;
-    font-size: var(--text-lg);
-    line-height: var(--text-lg--line-height);
-    font-weight: var(--font-weight-semibold);
-  }
-
-  div :global(a) {
-    color: inherit;
-    text-underline-offset: var(--spacing-1);
-  }
-
+  /* A grid stretches the table to the box's width; lint refuses the 100% that would say so. */
   div :global(div:has(> table)) {
     display: grid;
     overflow-x: auto;
@@ -43,10 +32,11 @@
   div :global(td) {
     padding: var(--spacing-2);
     text-align: start;
-    vertical-align: top;
+    vertical-align: middle;
   }
 
   div :global(th) {
+    height: var(--spacing-10);
     font-weight: var(--font-weight-semibold);
     white-space: nowrap;
   }
