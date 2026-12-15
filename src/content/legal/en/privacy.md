@@ -16,7 +16,7 @@ We hold only what we need to give you lume:
 
 | Data | Whose | What for | Legal basis |
 | --- | --- | --- | --- |
-| Name, email and the sessions signed in, with each one's browser | Customers | Signing in to Console, and the invitation that opens your account | Performing the contract |
+| Name, email and the sessions signed in, with each one's browser | Customers | Signing in to Console and the invitation that opens your account | Performing the contract |
 | The business's details: name, logo, address, WhatsApp contact | Customers | Shown publicly to buyers; personal data when the customer is a sole trader | Performing the contract |
 | IP address, browser | Whoever opens a customer's public page | Serving the pages; kept only in Cloudflare's own retention, never in our logs or our error reports | Our legitimate interest in serving the pages and protecting them |
 | Your email address and your message, if you write to us | Whoever writes to us | Answering you | Our legitimate interest in answering you |

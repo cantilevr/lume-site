@@ -16,7 +16,7 @@ Guardamos apenas aquilo de que precisamos para lhe dar o lume:
 
 | Dados | De quem | Para quê | Base legal |
 | --- | --- | --- | --- |
-| Nome, email e as sessões iniciadas, com o navegador de cada uma | Clientes | Entrar no Console, e o convite que abre a sua conta | A execução do contrato |
+| Nome, email e as sessões iniciadas, com o navegador de cada uma | Clientes | Entrar no Console e o convite que abre a sua conta | A execução do contrato |
 | Os dados do negócio: nome, logótipo, morada, contacto de WhatsApp | Clientes | Mostrados publicamente aos compradores; são dados pessoais quando o cliente é um empresário em nome individual | A execução do contrato |
 | Endereço IP, navegador | Quem abre a página pública de um cliente | Servir as páginas; ficam apenas na retenção da própria Cloudflare, nunca nos nossos registos nem nos nossos relatórios de erros | O nosso interesse legítimo em servir as páginas e protegê-las |
 | O seu endereço de email e a sua mensagem, se nos escrever | Quem nos escreve | Responder-lhe | O nosso interesse legítimo em lhe responder |
