@@ -33,10 +33,11 @@ named exports only (except the config files and Astro's own files, which export 
   through `postcss-html` in `.astro` files): no length or other unit (`unit-allowed-list`), no hex or
   named colour, no colour, maths or gradient function such as `rgb()` or `calc()`
   (`function-disallowed-list`), and every font property a `var(--...)`
-  (`declaration-strict-value`). No style declares a custom property (`property-disallowed-list`),
-  and every `var(--...)` names one in `@cantilevr/lume-tokens`' `tokens.css`
+  (`declaration-strict-value`); no `env()`, system colour or keyword border width. No style
+  declares a custom property (`property-disallowed-list`), and every `var(--...)` names one in
+  `@cantilevr/lume-tokens`' `tokens.css`, with no fallback
   (`stylelint-value-no-unknown-custom-properties`).
-- No `<script>` in any `.astro` file, no `client:` directive and no `set:html`
+- No `<script>` in any `.astro` file, no `client:` directive, no `set:html` and no `is:raw`
   (`no-restricted-syntax`), so nothing ever ships to the browser; and no `define:vars`, since custom
   properties come from the tokens.
 - No code uses an API its library marks deprecated (`@typescript-eslint/no-deprecated`).

@@ -1,3 +1,5 @@
+import { fileURLToPath } from "node:url";
+
 export default {
   plugins: ["stylelint-declaration-strict-value", "stylelint-value-no-unknown-custom-properties"],
   overrides: [{ files: ["**/*.astro"], customSyntax: "postcss-html" }],
@@ -9,6 +11,20 @@ export default {
       "/^(rgba?|hsla?|hwb|lab|lch|oklab|oklch|color|color-mix|light-dark)$/",
       "/^(calc|min|max|clamp)$/",
       "/gradient$/",
+      "env",
+    ],
+    "declaration-property-value-disallowed-list": [
+      {
+        "/.*/": [
+          "/var\\(\\s*--[^,)]+,/",
+          "/\\b(thin|medium|thick)\\b/",
+          "/\\b(Canvas|CanvasText|LinkText|VisitedText|ActiveText|ButtonFace|ButtonText|ButtonBorder|Field|FieldText|Highlight|HighlightText|SelectedItem|SelectedItemText|Mark|MarkText|GrayText|AccentColor|AccentColorText)\\b/",
+        ],
+      },
+      {
+        message:
+          "Every value comes from lume-tokens: no fallback, no system colour, no keyword width.",
+      },
     ],
     "property-disallowed-list": [
       ["/^--/"],
@@ -20,7 +36,7 @@ export default {
     ],
     "csstools/value-no-unknown-custom-properties": [
       true,
-      { importFrom: ["node_modules/@cantilevr/lume-tokens/dist/tokens.css"] },
+      { importFrom: [fileURLToPath(import.meta.resolve("@cantilevr/lume-tokens/tokens.css"))] },
     ],
   },
 };

@@ -25,6 +25,10 @@ const noDefineVars = {
   selector: "JSXAttribute[name.namespace.name='define'][name.name.name='vars']",
   message: "No define:vars: custom properties come from lume-tokens.",
 };
+const noRaw = {
+  selector: "JSXAttribute[name.namespace.name='is'][name.name.name='raw']",
+  message: "No is:raw: it can ship a script.",
+};
 const noHtmlElement = {
   selector: "JSXOpeningElement[name.name=/^[a-z]/]",
   message: "A page is made of layouts and components, not HTML elements.",
@@ -67,6 +71,7 @@ export default defineConfig(
         noScript,
         noClientDirective,
         noSetHtml,
+        noRaw,
         noDefineVars,
       ],
     },
@@ -80,6 +85,7 @@ export default defineConfig(
         noScript,
         noClientDirective,
         noSetHtml,
+        noRaw,
         noDefineVars,
         noHtmlElement,
         noClass,
