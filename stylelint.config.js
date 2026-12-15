@@ -1,6 +1,9 @@
 import { fileURLToPath } from "node:url";
 
+const tokens = fileURLToPath(import.meta.resolve("@cantilevr/lume-tokens/tokens.css"));
+
 export default {
+  referenceFiles: [tokens],
   plugins: ["stylelint-declaration-strict-value", "stylelint-value-no-unknown-custom-properties"],
   overrides: [{ files: ["**/*.astro"], customSyntax: "postcss-html" }],
   rules: {
@@ -30,13 +33,15 @@ export default {
       ["/^--/"],
       { message: "Custom properties come from lume-tokens." },
     ],
+    "at-rule-disallowed-list": [
+      ["custom-media"],
+      { message: "Custom media queries come from lume-tokens." },
+    ],
     "scale-unlimited/declaration-strict-value": [
       ["font", "font-family", "font-size", "font-weight", "line-height", "letter-spacing"],
       { ignoreFunctions: false },
     ],
-    "csstools/value-no-unknown-custom-properties": [
-      true,
-      { importFrom: [fileURLToPath(import.meta.resolve("@cantilevr/lume-tokens/tokens.css"))] },
-    ],
+    "no-unknown-custom-media": true,
+    "csstools/value-no-unknown-custom-properties": [true, { importFrom: [tokens] }],
   },
 };

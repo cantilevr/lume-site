@@ -35,7 +35,17 @@ scripts/
   class, styled in its own scoped `<style>`, and takes every value from `lume-tokens`.
 - The pages are written to work without JavaScript, since none ships: links, and nothing else.
 - Designed for phones first, since the privacy policy is opened from a catalogue on a phone;
-  desktops get the same pages, the text at most 72 characters wide.
+  desktops get the same pages, in the same column.
+
+## The column
+
+`Page`'s `<main>`, styled in `Page.astro`'s own `<style>`: at most `--container-3xl` wide (768px),
+centred, its parts one under another.
+
+| | Padding, top and bottom | Padding, left and right | Between its parts |
+|---|---|---|---|
+| A phone | `--spacing-6` | `--spacing-4` | `--spacing-5` |
+| From `--breakpoint-md` (768px) | `--spacing-10` | `--spacing-8` | `--spacing-6` |
 
 ## Every page
 
