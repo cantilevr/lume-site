@@ -29,13 +29,16 @@ named exports only (except the config files and Astro's own files, which export 
 
 - Pages, under `src/pages/`, are made only of `src/layouts/` and `src/components/`: no HTML element and
   no `class` in a page (`no-restricted-syntax` through `eslint-plugin-astro`'s parser).
-- Every style comes from a token: a colour, size or font, in `src/styles/` or in a component's own
-  `<style>`, that isn't a `var(--...)` of `@cantilevr/lume-tokens` is refused, a function such as
-  `calc()` or `rgb()` included (Stylelint's `declaration-strict-value`, through `postcss-html` in
-  `.astro` files). No style declares a custom property (`property-disallowed-list`), so every
-  `var(--...)` is a token.
-- No `<script>` in any `.astro` file, and no `client:` directive (`no-restricted-syntax`), so nothing
-  ever ships to the browser.
+- Every style comes from a token, in `src/styles/` and in a component's own `<style>` (Stylelint,
+  through `postcss-html` in `.astro` files): no length or other unit (`unit-allowed-list`), no hex or
+  named colour, no colour, maths or gradient function such as `rgb()` or `calc()`
+  (`function-disallowed-list`), and every font property a `var(--...)`
+  (`declaration-strict-value`). No style declares a custom property (`property-disallowed-list`),
+  and every `var(--...)` names one in `@cantilevr/lume-tokens`' `tokens.css`
+  (`stylelint-value-no-unknown-custom-properties`).
+- No `<script>` in any `.astro` file, no `client:` directive and no `set:html`
+  (`no-restricted-syntax`), so nothing ever ships to the browser; and no `define:vars`, since custom
+  properties come from the tokens.
 - No code uses an API its library marks deprecated (`@typescript-eslint/no-deprecated`).
 
 ## Renovate

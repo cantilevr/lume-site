@@ -17,6 +17,14 @@ const noClientDirective = {
   selector: "JSXAttribute > JSXNamespacedName[namespace.name='client']",
   message: "No client: directive: nothing ships to the browser.",
 };
+const noSetHtml = {
+  selector: "JSXAttribute[name.namespace.name='set'][name.name.name='html']",
+  message: "No set:html: it can ship a script, and a page's HTML is its components'.",
+};
+const noDefineVars = {
+  selector: "JSXAttribute[name.namespace.name='define'][name.name.name='vars']",
+  message: "No define:vars: custom properties come from lume-tokens.",
+};
 const noHtmlElement = {
   selector: "JSXOpeningElement[name.name=/^[a-z]/]",
   message: "A page is made of layouts and components, not HTML elements.",
@@ -53,7 +61,14 @@ export default defineConfig(
       "import-x/no-default-export": "error",
       "simple-import-sort/imports": ["error", { groups: [["^\\u0000", "^node:", "^@?\\w", "^"]] }],
       "simple-import-sort/exports": "error",
-      "no-restricted-syntax": ["error", noEnum, noScript, noClientDirective],
+      "no-restricted-syntax": [
+        "error",
+        noEnum,
+        noScript,
+        noClientDirective,
+        noSetHtml,
+        noDefineVars,
+      ],
     },
   },
   {
@@ -64,6 +79,8 @@ export default defineConfig(
         noEnum,
         noScript,
         noClientDirective,
+        noSetHtml,
+        noDefineVars,
         noHtmlElement,
         noClass,
       ],
