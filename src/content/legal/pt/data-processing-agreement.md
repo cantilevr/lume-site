@@ -21,7 +21,7 @@ Só quem trabalha no lume pode aceder aos dados, só quando é preciso para dar 
 | Medida | Como |
 | --- | --- |
 | Cifragem em trânsito | Todas as ligações ao lume são cifradas, com TLS 1.2 ou superior |
-| Acesso por chave | O nosso servidor não aceita ligações de fora, exceto através da Cloudflare, que serve os endereços do lume, e da sua administração, que exige uma chave |
+| Acesso por chave | O nosso servidor só aceita dois tipos de ligação de fora: a da Cloudflare, que serve os endereços do lume, e a de administração, que exige uma chave |
 | Cópias de segurança | Contínuas, na União Europeia, guardadas 7 dias, para recuperar os dados se algo falhar |
 
 ## Outros serviços
