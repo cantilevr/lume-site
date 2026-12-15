@@ -38,10 +38,10 @@ named exports only (except the config files and Astro's own files, which export 
   declares a custom property (`property-disallowed-list`), and every `var(--...)` names one in
   `@cantilevr/lume-tokens`' `tokens.css`, with no fallback
   (`stylelint-value-no-unknown-custom-properties`).
-- A width in a media query is the tokens' breakpoint, `@media (--breakpoint-md)`: a literal width such as
-  `(min-width: 40em)` fails, since its unit does (`unit-allowed-list`); a name not in `tokens.css`
-  fails (`no-unknown-custom-media`, reading it through `referenceFiles`); and no style declares a
-  `@custom-media` (`at-rule-disallowed-list`).
+- A width in a media query is the tokens' breakpoint, `@media (--breakpoint-md)`: a literal width
+  such as `(min-width: 40em)` fails, since its unit does (`unit-allowed-list`); a name not in
+  `tokens.css` fails (`no-unknown-custom-media`, reading it through `referenceFiles`); and no style
+  declares a `@custom-media` (`at-rule-disallowed-list`).
 - No `<script>` in any `.astro` file, no `client:` directive, no `set:html` and no `is:raw`
   (`no-restricted-syntax`), so nothing ever ships to the browser; and no `define:vars`, since custom
   properties come from the tokens.
