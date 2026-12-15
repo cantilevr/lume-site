@@ -39,7 +39,7 @@ const noClass = {
 };
 
 export default defineConfig(
-  { ignores: ["dist", ".astro"] },
+  { ignores: ["dist", ".astro", ".wrangler", "test-results", "playwright-report"] },
   js.configs.recommended,
   tseslint.configs.recommended,
   astro.configs.recommended,
