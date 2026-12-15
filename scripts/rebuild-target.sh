@@ -4,7 +4,7 @@
 # Prints "sha=<sha>" and "notes=<release note>".
 set -euo pipefail
 
-branch=${1:?usage: rebuild-target.sh <branch>}
+branch=${1:-}
 
 if [[ ! $branch =~ ^[^/]+/[^/]+$ || $branch == refs/* || $branch == lume-* || $branch == renovate/* || $branch == main ]]; then
   echo "$branch is not an integration branch: give one named <a>/<b>, never main, a task branch or a Renovate branch" >&2
@@ -15,7 +15,7 @@ sha=$(git ls-remote --heads origin "refs/heads/$branch" | awk '{ print $1 }')
 [[ -n $sha ]] || { echo "no branch $branch in origin" >&2; exit 1; }
 
 released=$(git ls-remote --tags origin 'refs/tags/v*' |
-  awk -v sha="$sha" '$1 == sha { sub(/^refs\/tags\//, "", $2); sub(/\^\{\}$/, "", $2); print $2; exit }')
+  awk -v sha="$sha" '$1 == sha { sub(/^refs\/tags\//, "", $2); sub(/\^\{\}$/, "", $2); if (!found++) print $2 }')
 if [[ -n $released ]]; then
   echo "$branch's head $sha is already released as $released" >&2
   exit 1
