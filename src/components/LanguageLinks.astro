@@ -1,0 +1,52 @@
+---
+import { type Lang, langs, words } from "../i18n";
+
+type Props = { lang: Lang; rest: string };
+
+const { lang, rest } = Astro.props;
+---
+
+<nav aria-label={words[lang].language}>
+  {langs.map((l, i) => (
+    <>
+      {i > 0 && <span aria-hidden="true">·</span>}
+      {l === lang ? (
+        <span class="current">{l.toUpperCase()}</span>
+      ) : (
+        <a href={`/${l}/${rest}`} hreflang={l} lang={l}>
+          {l.toUpperCase()}
+        </a>
+      )}
+    </>
+  ))}
+</nav>
+
+<style>
+  nav {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-1);
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+    color: var(--muted-foreground);
+  }
+
+  a,
+  .current {
+    padding: var(--spacing-1) var(--spacing-1\.5);
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  a:hover {
+    color: var(--foreground);
+  }
+
+  .current {
+    font-weight: var(--font-weight-semibold);
+    color: var(--foreground);
+  }
+</style>

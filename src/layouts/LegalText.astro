@@ -1,0 +1,20 @@
+---
+import { type CollectionEntry, render } from "astro:content";
+import TextBody from "../components/TextBody.astro";
+import TextHeading from "../components/TextHeading.astro";
+import type { Lang } from "../i18n";
+import Page from "./Page.astro";
+
+type Props = { lang: Lang; entry: CollectionEntry<"legal"> };
+
+const { lang, entry } = Astro.props;
+const { title, description, updated } = entry.data;
+const { Content } = await render(entry);
+---
+
+<Page lang={lang} title={title} description={description}>
+  <TextHeading lang={lang} title={title} updated={updated} />
+  <TextBody>
+    <Content />
+  </TextBody>
+</Page>
