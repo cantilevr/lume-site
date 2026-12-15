@@ -17,8 +17,8 @@ export default {
       {
         "/.*/": [
           "/var\\(\\s*--[^,)]+,/",
-          "/\\b(thin|medium|thick)\\b/",
-          "/\\b(Canvas|CanvasText|LinkText|VisitedText|ActiveText|ButtonFace|ButtonText|ButtonBorder|Field|FieldText|Highlight|HighlightText|SelectedItem|SelectedItemText|Mark|MarkText|GrayText|AccentColor|AccentColorText)\\b/",
+          "/(?<![-\\w])(thin|medium|thick)(?![-\\w])/i",
+          "/(?<![-\\w])(Canvas|CanvasText|LinkText|VisitedText|ActiveText|ButtonFace|ButtonText|ButtonBorder|Field|FieldText|Highlight|HighlightText|SelectedItem|SelectedItemText|Mark|MarkText|GrayText|AccentColor|AccentColorText)(?![-\\w])/i",
         ],
       },
       {
