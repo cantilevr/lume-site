@@ -1,0 +1,48 @@
+---
+import { type Lang, words } from "../i18n";
+import LanguageLinks from "./LanguageLinks.astro";
+
+type Props = { lang: Lang; rest: string };
+
+const { lang, rest } = Astro.props;
+---
+
+<header>
+  <div>
+    <a href={`/${lang}/`} aria-label={words[lang].home}>
+      lume
+    </a>
+    <LanguageLinks lang={lang} rest={rest} />
+  </div>
+</header>
+
+<style>
+  header {
+    border-block-end: var(--default-border-width) solid var(--border);
+  }
+
+  div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+    max-width: var(--container-3xl);
+    margin-inline: auto;
+    padding: var(--spacing-3) var(--spacing-4);
+  }
+
+  a {
+    font-size: var(--text-lg);
+    line-height: var(--text-lg--line-height);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--tracking-tight);
+    color: inherit;
+    text-decoration: none;
+  }
+
+  @media (--breakpoint-md) {
+    div {
+      padding: var(--spacing-4) var(--spacing-8);
+    }
+  }
+</style>

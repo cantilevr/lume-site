@@ -1,4 +1,7 @@
 import { expect, test } from "@playwright/test";
+import { pages as sitePages } from "./site";
+
+const pages = sitePages.map(({ path }) => path);
 
 const securityHeaders = {
   "content-security-policy":
@@ -7,8 +10,6 @@ const securityHeaders = {
   "x-content-type-options": "nosniff",
   "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=()",
 };
-
-const pages = ["/pt/", "/en/"];
 
 for (const path of [...pages, "/an-unknown-address"]) {
   test(`${path} carries the security headers`, async ({ request }) => {

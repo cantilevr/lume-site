@@ -1,0 +1,49 @@
+<div>
+  <slot />
+</div>
+
+<style>
+  div {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-4);
+    line-height: var(--leading-relaxed);
+  }
+
+  div :global(p) {
+    margin: 0;
+  }
+
+  /* A grid stretches the table to the box's width; lint refuses the 100% that would say so. */
+  div :global(div:has(> table)) {
+    display: grid;
+    overflow-x: auto;
+    border: var(--default-border-width) solid var(--border);
+    border-radius: var(--radius);
+  }
+
+  div :global(table) {
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+  }
+
+  div :global(th),
+  div :global(td) {
+    padding: var(--spacing-2);
+    text-align: start;
+    vertical-align: middle;
+  }
+
+  div :global(th) {
+    height: var(--spacing-10);
+    padding-block: 0;
+    font-weight: var(--font-weight-semibold);
+    white-space: nowrap;
+  }
+
+  div :global(thead tr),
+  div :global(tbody tr:not(:last-child)) {
+    border-block-end: var(--default-border-width) solid var(--border);
+  }
+</style>

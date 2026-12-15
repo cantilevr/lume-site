@@ -9,14 +9,14 @@ where a static site with no JavaScript in the browser differs. What every lume r
 | Runtime and packages | Node 24 LTS, pnpm |
 | Language | TypeScript, `strict` |
 | Site | Astro, static output (`output: 'static'`), with no client-side JavaScript: no island, no `<script>` |
-| Texts | Markdown, Astro's content collections (see `patterns/texts.md`) |
+| Texts | Markdown, Astro's content collections, rendered by the `unified()` processor from `@astrojs/markdown-remark`, for its remark and rehype plugins (see `patterns/texts.md`) |
 | The root's redirect | A Cloudflare Pages Function, `functions/index.ts`, the only code that runs on a request (see `patterns/language.md`) |
 | Tokens | `@cantilevr/lume-tokens`, as CSS variables, and its breakpoint as a custom media query, `@media (--breakpoint-md)` |
 | Custom media | `postcss-custom-media` compiles `@media (--breakpoint-md)` to its width, since browsers don't read custom media yet; `@csstools/postcss-global-data` gives it the tokens' `tokens.css`, so a component's `<style>` needn't import it (`postcss.config.js`) |
 | Font | Geist, from `@fontsource-variable/geist`, bundled with the site |
-| Search engines | `@astrojs/sitemap`, and `robots.txt` (see `patterns/language.md`) |
+| Search engines | `@astrojs/sitemap`, and `robots.txt` (see `patterns/language.md`); the sitemap writes each home with its slash, `/pt/`, as Pages serves it |
 | Lint and format | ESLint, with typescript-eslint, `eslint-plugin-astro`, `eslint-plugin-import-x` and `eslint-plugin-simple-import-sort`; Stylelint, with `stylelint-declaration-strict-value`; Prettier with `prettier-plugin-astro` |
-| Tests | Vitest for the redirect's choice; Playwright and `axe` against the built site (see `patterns/testing.md`) |
+| Tests | Vitest for the redirect's choice; Playwright and `@axe-core/playwright` against the built site (see `patterns/testing.md`) |
 
 No Sentry, no analytics and no cookies: nothing runs in the browser, and the redirect keeps nothing.
 

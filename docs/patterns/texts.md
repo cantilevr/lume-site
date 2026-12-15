@@ -12,12 +12,17 @@ Portuguese and English. What each must hold is in `lume-backlog`'s Legal and com
   |---|---|
   | `title` | The page's title |
   | `description` | The page's description, for search engines |
-  | `updated` | The date it last changed in substance, an ISO date |
+  | `updated` | The date it last changed in substance, an ISO date, shown as `Intl.DateTimeFormat` writes it |
 
-  The two languages of a text carry the same `updated`: a text changes in both or in neither, and the
-  type check refuses a text missing in one language.
+  The two languages of a text carry the same `updated`: a text changes in both or in neither. The
+  build refuses a text missing in one language, or whose two languages carry a different `updated`
+  (`src/content/legal.ts`, which gives each language's pages their paths).
 - **The Portuguese text prevails:** each English text says, at its top, that it's a translation and
-  that the Portuguese text prevails where they differ.
+  that the Portuguese text prevails where they differ. `LegalText` writes it, from the site's words
+  (`translation`), so no text repeats it.
+- **Tables** are Markdown tables. A rehype plugin, `src/content/tables.ts`, puts each in a box that
+  scrolls sideways within itself and can take the keyboard's focus to scroll; Astro's `unified()`
+  Markdown processor runs it, and the provider's remark plugin.
 - **Who lume is, in one place:** `src/provider.ts` holds the provider's name, tax number (NIF), postal
   address and contact address, which every text and the footer read, written in the Markdown as
   `{provider.name}` and the like, through a remark plugin, `src/content/provider.ts`, so changing the

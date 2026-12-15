@@ -1,0 +1,10 @@
+---
+import { legalPaths } from "../../content/legal";
+import LegalText from "../../layouts/LegalText.astro";
+
+export const getStaticPaths = () => legalPaths("en");
+
+const { entry } = Astro.props;
+---
+
+<LegalText lang="en" entry={entry} />

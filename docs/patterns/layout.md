@@ -13,11 +13,14 @@ src/
   layouts/
     Page.astro                every page: <html lang>, the head (title, description, canonical, alternates), the header, the footer
     LegalText.astro           a legal text: its title, its "last updated" date, its body
-  components/                 the parts pages are made of, the only place with HTML elements and classes: SiteHeader, SiteFooter, LanguageLinks...
+  components/                 the parts pages are made of, the only place with HTML elements and classes: SiteHeader, SiteFooter, LanguageLinks, TextHeading, TextBody...
+  content.config.ts           the `legal` collection and its schema (see texts.md)
   content/
     legal/                    the texts, one Markdown file per text and language (see texts.md)
+    legal.ts                  each language's text pages, refusing a text missing in one language or with a different `updated` in each
+    tables.ts                 the rehype plugin that lets a text's table scroll within itself
   provider.ts                 who lume is, read by every text (see texts.md)
-  i18n/                       the site's own words, pt.ts and en.ts, checked against each other by the type check
+  i18n/                       the site's own words, pt.ts and en.ts, checked against each other by the type check; index.ts, the languages, dates and a page's address
   styles/                     the global styles, every value a token
 functions/
   index.ts                    the root's redirect (see language.md)
@@ -32,7 +35,10 @@ scripts/
 ```
 
 - A page is made only of `layouts/` and `components/`; `components/` holds every HTML element and
-  class, styled in its own scoped `<style>`, and takes every value from `lume-tokens`.
+  class, styled in its own scoped `<style>`, and takes every value from `lume-tokens`. A text's own
+  HTML, from its Markdown, is styled by `TextBody`, through `:global()` within its scope.
+- Pages are built as `build.format: 'preserve'`: a text is `pt/services.html`, which Pages serves at
+  `/pt/services`, and a home is `pt/index.html`, at `/pt/`.
 - The pages are written to work without JavaScript, since none ships: links, and nothing else.
 - Designed for phones first, since the privacy policy is opened from a catalogue on a phone;
   desktops get the same pages, in the same column.
@@ -52,7 +58,7 @@ centred, its parts one under another.
 | Part | Holds |
 |---|---|
 | The header, `SiteHeader` | "lume", linking to the home in the page's language, and the language links, `LanguageLinks`: "PT · EN", the page's language as text and the other as a link to the same page in it, `hreflang` set |
-| The footer, `SiteFooter` | The four texts, linked in the page's language; the contact address, as a `mailto:` link; the provider's name (see `texts.md`) |
+| The footer, `SiteFooter` | The four texts, linked in the page's language; the contact address, as a `mailto:` link; the provider's name (see `texts.md`). It comes with the home page, once the four texts exist |
 
 ## Text on every page
 
@@ -66,3 +72,4 @@ centred, its parts one under another.
 | `services` | List of services | Lista de serviços |
 | `contact` | Contact: {email} | Contacto: {email} |
 | `lastUpdated` | Last updated {date} | Última atualização: {date} |
+| `translation`, at the top of an English text | This is a translation; where it differs from the Portuguese text, the Portuguese text prevails. | None |
