@@ -42,6 +42,14 @@ for (const { path, sections, agreement, privacy } of terms) {
     await expect(page.getByRole("heading", { level: 2 })).toHaveText(sections);
   });
 
+  test(`${path} gives the contact address`, async ({ page }) => {
+    await page.goto(path);
+
+    await expect(page.locator('main a[href="mailto:privacidade@lumeserve.com"]')).not.toHaveCount(
+      0,
+    );
+  });
+
   test(`${path} links the data processing agreement`, async ({ page }) => {
     await page.goto(path);
 

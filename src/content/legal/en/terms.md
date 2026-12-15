@@ -4,7 +4,7 @@ description: The contract between lume and each business that uses it.
 updated: 2026-12-15
 ---
 
-These terms are the contract between lume and each customer: the business that uses lume. The customer accepts them by using lume; Console's sign-in says so, and links them.
+These terms are the contract between lume and each customer: the business, or sole trader, that uses lume. The customer accepts them by using lume; Console's sign-in says so, and links them.
 
 ## Who we are
 
@@ -12,7 +12,7 @@ lume is provided by {provider.name}. For anything about these terms, write to [{
 
 ## Who may use lume
 
-lume is for businesses only, used for their business. It isn't for consumers.
+lume is only for businesses and sole traders, in the course of their business. It isn't for consumers.
 
 ## What we provide
 
@@ -23,8 +23,8 @@ We provide Console, where the customer manages their account, and the products t
 The customer:
 
 - Puts in lume only content that's lawful, and that they have the right to publish.
-- Never sells or makes alcoholic drinks available to anyone under 18, as Decree-Law 50/2013 requires.
-- Is responsible for what they publish about alcoholic drinks following the Advertising Code's rules on alcohol (Código da Publicidade, article 17): for instance, it isn't aimed at minors and doesn't encourage drinking too much.
+- Never sells or makes alcoholic drinks available to anyone under 18, as Decree-Law 50/2013, as amended, requires.
+- Makes sure what they publish about alcoholic drinks complies with the Advertising Code's rules on alcohol (Código da Publicidade, article 17): for instance, it isn't aimed at minors and doesn't encourage drinking too much.
 - Lets only their own people sign in to their account.
 
 ## Personal data
@@ -41,11 +41,11 @@ The customer may stop using lume at any time. To close their account, they write
 
 If the customer breaks these terms, we may end the contract, and we tell them so by email.
 
-Either way, the account is closed. If the customer asks us within 30 days of it closing, at [{provider.contact}](mailto:{provider.contact}), we return their data. 30 days after it closes, we delete it.
+Either way, the account is closed. If the customer asks us within 30 days of it closing, at [{provider.contact}](mailto:{provider.contact}), we return their data. 30 days after it closes, we delete it, and it's gone from the backups within 7 days more. We keep only what the law requires us to keep.
 
 ## Changes
 
-When these terms change, we email customers 30 days before the change applies, and publish it here, with the date it was last updated.
+When these terms change, we email customers 30 days before the change applies, and publish them here, with the date it was last updated.
 
 ## The law that applies
 
