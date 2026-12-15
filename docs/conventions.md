@@ -1,0 +1,92 @@
+# Conventions
+
+The tools, the rules lint enforces, CI, versions and deploys. They follow `lume-console`'s, except
+where a static site with no JavaScript in the browser differs. What every lume repo follows is in
+`lume-backlog`'s Engineering conventions.
+
+| Piece | Choice |
+|---|---|
+| Runtime and packages | Node 24 LTS, pnpm |
+| Language | TypeScript, `strict` |
+| Site | Astro, static output (`output: 'static'`), with no client-side JavaScript: no island, no `<script>` |
+| Texts | Markdown, Astro's content collections (see `patterns/texts.md`) |
+| The root's redirect | A Cloudflare Pages Function, `functions/index.ts`, the only code that runs on a request (see `patterns/language.md`) |
+| Tokens | `@cantilevr/lume-tokens`, as CSS variables |
+| Font | Geist, from `@fontsource-variable/geist`, bundled with the site |
+| Search engines | `@astrojs/sitemap`, and `robots.txt` (see `patterns/language.md`) |
+| Lint and format | ESLint, with typescript-eslint, `eslint-plugin-astro`, `eslint-plugin-import-x` and `eslint-plugin-simple-import-sort`; Stylelint, with `stylelint-declaration-strict-value`; Prettier with `prettier-plugin-astro` |
+| Tests | Vitest for the redirect's choice; Playwright and `axe` against the built site (see `patterns/testing.md`) |
+
+No Sentry, no analytics and no cookies: nothing runs in the browser, and the redirect keeps nothing.
+
+## Code style
+
+As `lume-console`'s, where it applies: Prettier's defaults with a 100-character line, one import block,
+named exports only (except the config files and Astro's own files, which export what Astro reads),
+`type` never `interface`, no `enum`, no `any`, comments only for what the code doesn't say.
+
+## Rules lint enforces
+
+- Pages, under `src/pages/`, are made only of `src/layouts/` and `src/components/`: no HTML element and
+  no `class` in a page (`no-restricted-syntax` through `eslint-plugin-astro`'s parser).
+- Every style comes from a token: a colour, size or font in `src/styles/` that isn't a `var(--...)` of
+  `@cantilevr/lume-tokens` is refused (Stylelint's `declaration-strict-value`).
+- No `<script>` in any `.astro` file, and no `client:` directive (`no-restricted-syntax`), so nothing
+  ever ships to the browser.
+- No code uses an API its library marks deprecated (`@typescript-eslint/no-deprecated`).
+
+## Renovate
+
+As `lume-console`'s: `@cantilevr` packages read from GitHub Packages with `PACKAGES_READ_TOKEN`, each new
+version in a pull request of its own, the rest in the weekly group.
+
+## CI
+
+Every pull request runs the format check, lint, the type check (`astro check`), the tests, commitlint
+and the build, in `check.yml`'s `check` job, and the end-to-end tests in its `e2e` job, against the
+built site served by `wrangler pages dev`, so the redirect and `_headers` run as Cloudflare runs them.
+A pull request that changes `renovate.json` also runs `renovate-config-validator`.
+
+## Versions
+
+As `lume-console`'s (doc-6, Versions): a patch on every merge into the integration branch, 0.1.0
+first; `version.yml` comments it on the pull request, `release.yml` tags the merge commit `v<version>`
+with a GitHub release. `release.yml` run by hand, given an integration branch, releases its head after
+a rebase onto `main`, with the same rules as Console's. Nothing runs on `main`.
+
+## Deploys
+
+Cloudflare Pages builds and serves the site, from the project `lume-site` in `lume-infra`'s Terraform.
+The build gets `pnpm_config__auth`, the `read:packages` token, for `@cantilevr/lume-tokens`, as
+Console's does.
+
+| Environment | Address | Built from |
+|---|---|---|
+| Production | `lumeserve.com`; `www.lumeserve.com` redirects to it, 301, by a Cloudflare redirect rule | `main`, so a version reaches it when `main` is fast-forwarded (doc-6, Until staging exists) |
+| A pull request | Cloudflare's own preview address | Its branch |
+
+The site knows its own address, `https://lumeserve.com`, as Astro's `site`, for canonical addresses
+and the sitemap.
+
+## Browsers
+
+What Astro's default build supports. The end-to-end tests run in Chromium and WebKit.
+
+## Security headers
+
+`public/_headers`, Cloudflare Pages' own file, sends to every address:
+
+| Header | Value |
+|---|---|
+| `Content-Security-Policy` | `default-src 'none'`; `style-src 'self'`; `img-src 'self'`; `font-src 'self'`; `frame-ancestors 'none'`; `base-uri 'none'`; `form-action 'none'`. Astro writes every style to a file (`build.inlineStylesheets: 'never'`), so no inline style is needed |
+| `Referrer-Policy` | `strict-origin-when-cross-origin` |
+| `X-Content-Type-Options` | `nosniff` |
+| `Permissions-Policy` | Camera, microphone, location and payment off |
+
+Cloudflare sends HSTS for the domain.
+
+## Locally
+
+`pnpm dev` runs Astro's dev server; `/` there shows the redirect's choice only through
+`pnpm preview`, which runs `wrangler pages dev` over the build. `PACKAGES_READ_TOKEN` goes in
+`.env.local`, which git ignores; `.env.local.example` lists it, empty.

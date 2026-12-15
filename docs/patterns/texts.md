@@ -1,0 +1,34 @@
+# Legal texts
+
+The terms of service, the privacy policy, the data processing agreement and the list of services, in
+Portuguese and English. What each must hold is in `lume-backlog`'s Legal and compliance document
+(doc-20), and in each text's page doc.
+
+- **One Markdown file per text and language,** in the content collection `legal`:
+  `src/content/legal/pt/privacy.md`, `src/content/legal/en/privacy.md`. Its front matter, checked by
+  the collection's schema:
+
+  | Field | Holds |
+  |---|---|
+  | `title` | The page's title |
+  | `description` | The page's description, for search engines |
+  | `updated` | The date it last changed in substance, an ISO date |
+
+  The two languages of a text carry the same `updated`: a text changes in both or in neither, and the
+  type check refuses a text missing in one language.
+- **The Portuguese text prevails:** each English text says, at its top, that it's a translation and
+  that the Portuguese text prevails where they differ.
+- **Who lume is, in one place:** `src/provider.ts` holds the provider's name, tax number (NIF), postal
+  address and contact address, which every text and the footer read, written in the Markdown as
+  `{provider.name}` and the like, through a remark plugin, `src/content/provider.ts`, so changing the
+  provider, when lume's company is set up, is one file and a new `updated`. Its values are the user's,
+  given in the task that writes them; they're never guessed. Until the company exists, the provider is
+  the user as a natural person (doc-20, The company).
+- **Links between texts** are written as the slug, `[list of services](services)`, and resolve within
+  the text's own language.
+- **The record of past versions is git:** each change is a commit, with the text's new `updated`; no
+  archive page. A change in substance is emailed to customers 30 days before it applies (the terms say
+  so), outside this repo.
+- **Plain language:** short sentences, the reader as "you" ("o cliente" where a contract needs the
+  party), lume as "we" ("nós"); a table for anything with structure, as the list of services and the
+  data the privacy policy names.
