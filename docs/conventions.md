@@ -11,7 +11,8 @@ where a static site with no JavaScript in the browser differs. What every lume r
 | Site | Astro, static output (`output: 'static'`), with no client-side JavaScript: no island, no `<script>` |
 | Texts | Markdown, Astro's content collections (see `patterns/texts.md`) |
 | The root's redirect | A Cloudflare Pages Function, `functions/index.ts`, the only code that runs on a request (see `patterns/language.md`) |
-| Tokens | `@cantilevr/lume-tokens`, as CSS variables |
+| Tokens | `@cantilevr/lume-tokens`, as CSS variables, and its breakpoint as a custom media query, `@media (--breakpoint-md)` |
+| Custom media | `postcss-custom-media` compiles `@media (--breakpoint-md)` to its width, since browsers don't read custom media yet; `@csstools/postcss-global-data` gives it the tokens' `tokens.css`, so a component's `<style>` needn't import it (`postcss.config.js`) |
 | Font | Geist, from `@fontsource-variable/geist`, bundled with the site |
 | Search engines | `@astrojs/sitemap`, and `robots.txt` (see `patterns/language.md`) |
 | Lint and format | ESLint, with typescript-eslint, `eslint-plugin-astro`, `eslint-plugin-import-x` and `eslint-plugin-simple-import-sort`; Stylelint, with `stylelint-declaration-strict-value`; Prettier with `prettier-plugin-astro` |
@@ -37,6 +38,10 @@ named exports only (except the config files and Astro's own files, which export 
   declares a custom property (`property-disallowed-list`), and every `var(--...)` names one in
   `@cantilevr/lume-tokens`' `tokens.css`, with no fallback
   (`stylelint-value-no-unknown-custom-properties`).
+- A media query names the tokens' breakpoint, `@media (--breakpoint-md)`: a literal width such as
+  `(min-width: 40em)` fails, since its unit does (`unit-allowed-list`); a name not in `tokens.css`
+  fails (`no-unknown-custom-media`, reading it through `referenceFiles`); and no style declares a
+  `@custom-media` (`at-rule-disallowed-list`).
 - No `<script>` in any `.astro` file, no `client:` directive, no `set:html` and no `is:raw`
   (`no-restricted-syntax`), so nothing ever ships to the browser; and no `define:vars`, since custom
   properties come from the tokens.
