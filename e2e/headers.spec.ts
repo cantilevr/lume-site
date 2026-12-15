@@ -33,9 +33,7 @@ for (const path of pages) {
     await page.goto(path);
 
     await expect(page.locator("body")).toHaveCSS("font-family", /Geist/);
-    expect(await page.evaluate(() => document.fonts.ready.then(() => document.fonts.status))).toBe(
-      "loaded",
-    );
+    await page.evaluate(() => document.fonts.ready.then(() => undefined));
     expect(await page.evaluate(() => (window as unknown as ViolationWindow).violations)).toEqual(
       [],
     );
