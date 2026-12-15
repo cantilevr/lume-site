@@ -1,0 +1,53 @@
+# Layout
+
+How the code is laid out, and what a page is made of.
+
+```
+src/
+  pages/
+    pt/                       the Portuguese pages
+      index.astro             the home
+      [text].astro            a legal text, one page per entry of the `legal` collection in Portuguese
+    en/                       the English pages, the same files
+    404.astro                 the not-found page, in both languages
+  layouts/
+    Page.astro                every page: <html lang>, the head (title, description, canonical, alternates), the header, the footer
+    LegalText.astro           a legal text: its title, its "last updated" date, its body
+  components/                 the parts pages are made of, the only place with HTML elements and classes: SiteHeader, SiteFooter, LanguageLinks...
+  content/
+    legal/                    the texts, one Markdown file per text and language (see texts.md)
+  provider.ts                 who lume is, read by every text (see texts.md)
+  i18n/                       the site's own words, pt.ts and en.ts, checked against each other by the type check
+  styles/                     the global styles, every value a token
+functions/
+  index.ts                    the root's redirect (see language.md)
+public/
+  _headers                    the security headers (see conventions.md)
+  robots.txt
+```
+
+- A page is made only of `layouts/` and `components/`; `components/` holds every HTML element and
+  class, and takes every value from `lume-tokens`.
+- The pages are written to work without JavaScript, since none ships: links, and nothing else.
+- Designed for phones first, since the privacy policy is opened from a catalogue on a phone;
+  desktops get the same pages, the text at most 72 characters wide.
+
+## Every page
+
+| Part | Holds |
+|---|---|
+| The header, `SiteHeader` | "lume", linking to the home in the page's language, and the language links, `LanguageLinks`: "PT · EN", the page's language as text and the other as a link to the same page in it, `hreflang` set |
+| The footer, `SiteFooter` | The four texts, linked in the page's language; the contact address, as a `mailto:` link; the provider's name (see `texts.md`) |
+
+## Text on every page
+
+| Key | English | Portuguese |
+|---|---|---|
+| `home`, the header's link's name | lume, home | lume, início |
+| `language`, the language links' name | Language | Idioma |
+| `privacy` | Privacy policy | Política de privacidade |
+| `terms` | Terms of service | Termos de serviço |
+| `dataProcessingAgreement` | Data processing agreement | Acordo de tratamento de dados |
+| `services` | List of services | Lista de serviços |
+| `contact` | Contact: {email} | Contacto: {email} |
+| `lastUpdated` | Last updated {date} | Última atualização: {date} |
