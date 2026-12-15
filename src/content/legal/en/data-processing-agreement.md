@@ -21,12 +21,12 @@ Only the people who work on lume can reach the data, only when it's needed to gi
 | Measure | How |
 | --- | --- |
 | Encryption in transit | Every connection to lume is encrypted, with TLS 1.2 or later |
-| Access by key | Nothing on our server can be reached from outside without a key; there are no shared passwords |
+| Access by key | Our server takes no connection from outside except through Cloudflare, which serves lume's addresses, and its administration, which needs a key |
 | Backups | Continuous, in the European Union, kept 7 days, to recover the data if something fails |
 
 ## Other services
 
-We use other services to give you lume, and each receives only the data it needs for that. The [list of services](services) says which they are, what each receives, and where. Each is bound to protect the data as we do.
+We use other services to provide lume, and each receives only the data it needs for that. The [list of services](services) says which they are, what each receives, and where.
 
 Before we start using a new service, we tell the customer by email 30 days ahead. If the customer objects, they may end the contract before the new service is used.
 
@@ -36,11 +36,11 @@ If a data breach affects the customer's data, we tell them within 48 hours of le
 
 ## Helping the customer
 
-We help the customer answer the people whose data they keep, when those people use their rights: access, correction, erasure, restriction, portability and objection. If someone asks us directly, we pass the request on to the customer. We also help the customer meet their own duties under articles 32 to 36 of the GDPR: security, data breaches, and impact assessments.
+We help the customer answer the people whose data they keep, when those people use their rights: access, correction, erasure, restriction, portability and objection. If someone asks us directly, we pass the request on to the customer. We also help the customer meet their own duties under articles 32 to 36 of the GDPR: security, data breaches, impact assessments, and prior consultation with the supervisory authority.
 
 ## When the customer leaves
 
-When the customer leaves lume, we return their data if they ask for it, within 30 days. Then we delete it, and it's gone from the backups within 7 days. We keep only what the law requires us to keep.
+If the customer asks within 30 days of leaving lume, we return their data. After those 30 days we delete it, and it's gone from the backups within 7 days more. We keep only what the law requires us to keep.
 
 ## Audits
 

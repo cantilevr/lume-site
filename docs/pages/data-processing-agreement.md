@@ -16,11 +16,11 @@ article 28. Then, each a `##` section:
 |---|---|---|
 | The parties | As partes | The customer as controller, lume (the provider's name) as processor; the contact address |
 | What we process | O que tratamos | Only what the customer's products hold, only to provide them, on the customer's instructions, which are the products' own behaviour; lume says so if an instruction breaks the law |
-| Confidentiality and security | Confidencialidade e segurança | Who at lume may reach the data, bound to confidentiality; a table, Measure, How, of how it's protected, from the System overview (doc-5): encryption in transit (TLS 1.2 at least), access by key, backups in the EU kept 7 days |
+| Confidentiality and security | Confidencialidade e segurança | Who at lume may reach the data, bound to confidentiality; a table, Measure, How, of how it's protected, from the System overview (doc-5): encryption in transit (TLS 1.2 at least); access by key, the server taking no connection from outside but Cloudflare's and its administration's; backups in the EU kept 7 days |
 | Other services | Outros serviços | The list of services, linked; a new one emailed to customers 30 days before it's used, and the customer may end the contract if they object (GDPR article 28(2)) |
 | Breaches | Violações de dados | Told to the customer within 48 hours of lume learning of one (GDPR article 33(2)), with what lume knows |
-| Helping the customer | Ajudar o cliente | With their people's rights, a request made to lume passed on to them, and with their own duties under GDPR articles 32 to 36 |
-| When the customer leaves | Quando o cliente sai | The data returned on request, within 30 days, then deleted, gone from backups within 7 days, keeping only what the law makes lume keep |
+| Helping the customer | Ajudar o cliente | With their people's rights, a request made to lume passed on to them, and with their own duties under GDPR articles 32 to 36, each named |
+| When the customer leaves | Quando o cliente sai | The data returned if asked for within 30 days of leaving, then deleted, gone from backups within 7 days more, keeping only what the law makes lume keep |
 | Audits | Auditorias | The information the customer needs to show compliance, on request |
 
 ## Text
