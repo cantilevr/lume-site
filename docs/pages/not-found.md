@@ -8,6 +8,8 @@ address: "lume" and both languages at once, since the address names neither. It'
 - The header is "lume" alone, linking to `/`, which chooses the reader's language; no language links,
   since there's no same page in the other language, and no footer, which is in one language.
 - No canonical address and no alternates; it isn't in the sitemap.
+- It uses the ordinary column, its blocks at the top with the column's gap, not centred in the
+  window as designed: the column can't be stretched to the window's height without a unit.
 
 | State | Shows |
 |---|---|

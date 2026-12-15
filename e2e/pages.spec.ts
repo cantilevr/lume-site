@@ -55,6 +55,16 @@ for (const { path } of texts) {
   });
 }
 
+const footerTexts: Record<string, string[]> = {
+  pt: [
+    "Termos de serviço",
+    "Política de privacidade",
+    "Acordo de tratamento de dados",
+    "Lista de serviços",
+  ],
+  en: ["Terms of service", "Privacy policy", "Data processing agreement", "List of services"],
+};
+
 for (const { path } of pages) {
   test(`${path}'s footer links the four texts in its language and the contact`, async ({
     page,
@@ -63,9 +73,16 @@ for (const { path } of pages) {
     const footer = page.getByRole("contentinfo");
     const lang = path.slice(1, 3);
 
-    await expect(footer.getByRole("navigation").getByRole("link")).toHaveCount(4);
-    for (const slug of ["terms", "privacy", "data-processing-agreement", "services"]) {
-      await expect(footer.locator(`a[href="/${lang}/${slug}"]`)).toHaveCount(1);
+    const links = footer.getByRole("navigation").getByRole("link");
+
+    await expect(links).toHaveText(footerTexts[lang]);
+    for (const [i, slug] of [
+      "terms",
+      "privacy",
+      "data-processing-agreement",
+      "services",
+    ].entries()) {
+      await expect(links.nth(i)).toHaveAttribute("href", `/${lang}/${slug}`);
     }
     await expect(footer.locator('a[href="mailto:privacidade@lumeserve.com"]')).toHaveCount(1);
   });

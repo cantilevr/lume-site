@@ -21,7 +21,7 @@ for (const path of [...pages, "/an-unknown-address"]) {
 
 type ViolationWindow = Window & { violations: string[] };
 
-for (const path of pages) {
+for (const path of [...pages, "/an-unknown-address"]) {
   test(`${path} loads with no CSP violation`, async ({ page }) => {
     await page.addInitScript(() => {
       const violations: string[] = [];

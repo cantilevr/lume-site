@@ -24,7 +24,7 @@ Portuguese and English. What each must hold is in `lume-backlog`'s Legal and com
   scrolls sideways within itself and can take the keyboard's focus to scroll; Astro's `unified()`
   Markdown processor runs it, and the provider's remark plugin.
 - **Who lume is, in one place:** `src/provider.ts` holds the provider's name and contact address,
-  which every text and the footer read. Its tax number (NIF) and postal address join them once lume's
+  which every text reads; the footer and the home read its contact address. Its tax number (NIF) and postal address join them once lume's
   company exists; a natural person's aren't published. A text writes them as `{provider.name}` and the
   like, in its words or its links' addresses (`mailto:{provider.contact}`); a remark plugin,
   `src/content/provider.ts`, fills them in and fails the build on a field the provider doesn't have.
