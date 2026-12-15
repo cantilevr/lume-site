@@ -1,0 +1,48 @@
+export default {
+  plugins: ["stylelint-declaration-strict-value"],
+  overrides: [{ files: ["**/*.astro"], customSyntax: "postcss-html" }],
+  rules: {
+    "property-disallowed-list": [
+      ["/^--/"],
+      { message: "Custom properties come from lume-tokens." },
+    ],
+    "scale-unlimited/declaration-strict-value": [
+      [
+        "/color$/",
+        "fill",
+        "stroke",
+        "background",
+        "border",
+        "outline",
+        "box-shadow",
+        "font",
+        "font-family",
+        "font-size",
+        "font-weight",
+        "line-height",
+        "letter-spacing",
+        "/^(margin|padding|gap|row-gap|column-gap|inset)/",
+        "/^(top|right|bottom|left)$/",
+        "/^(min-|max-)?(width|height)$/",
+        "/^(min-|max-)?(block|inline)-size$/",
+        "/radius$/",
+        "/^border-.*width$/",
+      ],
+      {
+        expandShorthand: true,
+        ignoreFunctions: false,
+        ignoreValues: [
+          "0",
+          "auto",
+          "none",
+          "inherit",
+          "initial",
+          "unset",
+          "currentColor",
+          "transparent",
+          "100%",
+        ],
+      },
+    ],
+  },
+};

@@ -4,5 +4,16 @@ lume's own site, at `lumeserve.com`: what lume is, how to reach it, and its lega
 service, the privacy policy, the data processing agreement and the list of services), in Portuguese
 and English. This repo holds its code and its own docs, under `docs/`.
 
-The site is built in the Cellar release's Shared catalogue milestone; until then the repo holds its
-design.
+## Setup
+
+- Node 24 and pnpm, as `package.json` names them.
+- `@cantilevr/lume-tokens` comes from GitHub Packages: `.npmrc` names the registry, and a token with
+  `read:packages` goes in your own `~/.npmrc` as `//npm.pkg.github.com/:_authToken=<token>`.
+- `git config core.hooksPath .githooks` once, so commitlint checks every commit message.
+- `pnpm install`.
+
+| Script | Does |
+|---|---|
+| `pnpm dev` | Serves the site locally |
+| `pnpm build` | Builds the static site into `dist/` |
+| `pnpm lint`, `pnpm typecheck`, `pnpm format:check` | The checks: ESLint and Stylelint, `astro check`, Prettier; `pnpm format` formats |
