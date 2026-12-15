@@ -1,6 +1,17 @@
 export const pt = {
   home: "lume, início",
   language: "Idioma",
+  privacy: "Política de privacidade",
+  terms: "Termos de serviço",
+  dataProcessingAgreement: "Acordo de tratamento de dados",
+  services: "Lista de serviços",
+  contact: "Contacto:",
   lastUpdated: (date: string) => `Última atualização: ${date}`,
   translation: null as string | null,
+  homeLead: "Software para restaurantes e vendedores de vinho, a começar em Portugal.",
+  homeCellar: "Cellar: o catálogo de um vendedor de vinhos, partilhado online com os compradores.",
+  homeContact: "Fale connosco:",
+  legal: "Informação legal",
+  notFound: "Página não encontrada",
+  goHome: "Ir para o início",
 };

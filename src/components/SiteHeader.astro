@@ -2,17 +2,24 @@
 import { type Lang, words } from "../i18n";
 import LanguageLinks from "./LanguageLinks.astro";
 
-type Props = { lang: Lang; rest: string };
+// With no language, as on the not-found page: "lume" alone, linking to / to choose one.
+type Props = { lang?: Lang; rest: string };
 
 const { lang, rest } = Astro.props;
 ---
 
 <header>
   <div>
-    <a href={`/${lang}/`} aria-label={words[lang].home}>
-      lume
-    </a>
-    <LanguageLinks lang={lang} rest={rest} />
+    {lang ? (
+      <>
+        <a href={`/${lang}/`} aria-label={words[lang].home}>
+          lume
+        </a>
+        <LanguageLinks lang={lang} rest={rest} />
+      </>
+    ) : (
+      <a href="/">lume</a>
+    )}
   </div>
 </header>
 

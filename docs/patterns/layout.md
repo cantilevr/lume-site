@@ -11,9 +11,9 @@ src/
     en/                       the English pages, the same files
     404.astro                 the not-found page, in both languages
   layouts/
-    Page.astro                every page: <html lang>, the head (title, description, canonical, alternates), the header, the footer
+    Page.astro                every page: <html lang>, the head (title, description, canonical, alternates), the header, the footer; with no language, the not-found page's (see pages/not-found.md)
     LegalText.astro           a legal text: its title, its "last updated" date, its body
-  components/                 the parts pages are made of, the only place with HTML elements and classes: SiteHeader, SiteFooter, LanguageLinks, TextHeading, TextBody...
+  components/                 the parts pages are made of, the only place with HTML elements and classes: SiteHeader, SiteFooter, LanguageLinks, HomeIntro, TextList, NotFoundMessage, TextHeading, TextBody...
   content.config.ts           the `legal` collection and its schema (see texts.md)
   content/
     legal/                    the texts, one Markdown file per text and language (see texts.md)
@@ -21,10 +21,10 @@ src/
     tables.ts                 the rehype plugin that lets a text's table scroll within itself
     provider.ts               the remark plugin that writes the provider's fields into a text (see texts.md)
   provider.ts                 who lume is, read by every text (see texts.md)
-  i18n/                       the site's own words, pt.ts and en.ts, checked against each other by the type check; index.ts, the languages, dates and a page's address
+  i18n/                       the site's own words, pt.ts and en.ts, checked against each other by the type check; index.ts, the languages, dates, a page's address and the four texts in the order the home and the footer list them
   styles/                     the global styles, every value a token
 functions/
-  index.ts                    the root's redirect (see language.md)
+  index.ts                    the root's redirect, and its choice of language (see language.md)
 public/
   _headers                    the security headers (see conventions.md)
   robots.txt
@@ -56,10 +56,12 @@ centred, its parts one under another.
 
 ## Every page
 
+Except the not-found page, whose header and footer differ (see `pages/not-found.md`).
+
 | Part | Holds |
 |---|---|
 | The header, `SiteHeader` | "lume", linking to the home in the page's language, and the language links, `LanguageLinks`: "PT · EN", the page's language as text and the other as a link to the same page in it, `hreflang` set |
-| The footer, `SiteFooter` | The four texts, linked in the page's language; the contact address, as a `mailto:` link; the provider's name (see `texts.md`). It comes with the home page, once the four texts exist |
+| The footer, `SiteFooter` | The four texts, linked in the page's language, in the order terms, privacy policy, data processing agreement, list of services; the contact address, as a `mailto:` link, after `contact`. Muted, small text; the links one under another on a phone and in a row from `--breakpoint-md`. On a short page it follows the content, since the column can't be stretched to the window's height without a unit |
 
 ## Text on every page
 
@@ -72,5 +74,6 @@ centred, its parts one under another.
 | `dataProcessingAgreement` | Data processing agreement | Acordo de tratamento de dados |
 | `services` | List of services | Lista de serviços |
 | `contact` | Contact: {email} | Contacto: {email} |
+| `legal`, the footer's list's name | Legal | Informação legal |
 | `lastUpdated` | Last updated {date} | Última atualização: {date} |
 | `translation`, at the top of an English text | This is a translation; where it differs from the Portuguese text, the Portuguese text prevails. | None |

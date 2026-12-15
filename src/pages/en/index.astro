@@ -1,7 +1,11 @@
 ---
+import HomeIntro from "../../components/HomeIntro.astro";
+import TextList from "../../components/TextList.astro";
+import { words } from "../../i18n";
 import Page from "../../layouts/Page.astro";
 ---
 
-<Page lang="en" title="lume">
-  lume
+<Page lang="en" title="lume" description={words.en.homeLead}>
+  <HomeIntro lang="en" />
+  <TextList lang="en" />
 </Page>

@@ -48,14 +48,14 @@ for (const { path, sections, services, agreement, device, place } of policies) {
     await expect(page.locator('main a[href="mailto:privacidade@lumeserve.com"]')).not.toHaveCount(
       0,
     );
-    await page.getByRole("link", { name: services }).click();
+    await page.getByRole("main").getByRole("link", { name: services }).click();
     await expect(page).toHaveURL(path.replace("privacy", "services"));
   });
 
   test(`${path} links the data processing agreement`, async ({ page }) => {
     await page.goto(path);
 
-    await page.getByRole("link", { name: agreement }).click();
+    await page.getByRole("main").getByRole("link", { name: agreement }).click();
     await expect(page).toHaveURL(path.replace("privacy", "data-processing-agreement"));
   });
 

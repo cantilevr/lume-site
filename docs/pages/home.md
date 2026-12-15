@@ -3,9 +3,11 @@
 `/pt/` and `/en/`: what lume is, how to reach it, and the legal texts. `/` redirects to one (see
 `patterns/language.md`).
 
-Made of `Page`, the title, two lines on lume, the contact, and the list of the four texts.
+Made of `Page`, `HomeIntro` (the title, two lines on lume, the contact) and `TextList` (a rule,
+`legal` from `layout.md`, and the four texts, in the footer's order).
 
-- The contact is the provider's contact address (`src/provider.ts`), a `mailto:` link.
+- The contact is the provider's contact address (`src/provider.ts`), a `mailto:` link after
+  `homeContact`.
 - The title is "lume"; the description, for search engines, is `homeLead`.
 
 ## States
@@ -23,4 +25,3 @@ Made of `Page`, the title, two lines on lume, the contact, and the list of the f
 | `homeLead` | Software for restaurants and wine sellers, starting in Portugal. | Software para restaurantes e vendedores de vinho, a começar em Portugal. |
 | `homeCellar` | Cellar: a wine seller's catalogue, shared online with buyers. | Cellar: o catálogo de um vendedor de vinhos, partilhado online com os compradores. |
 | `homeContact` | Get in touch: {email} | Fale connosco: {email} |
-| `legal`, the list's title | Legal | Informação legal |
