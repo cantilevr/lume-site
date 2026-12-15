@@ -1,0 +1,24 @@
+---
+import "../styles/global.css";
+
+type Props = {
+  lang: "pt" | "en";
+  title: string;
+};
+
+const { lang, title } = Astro.props;
+const htmlLang = { pt: "pt-PT", en: "en-GB" }[lang];
+---
+
+<html lang={htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <main>
+      <slot />
+    </main>
+  </body>
+</html>

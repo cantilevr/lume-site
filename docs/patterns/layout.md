@@ -27,7 +27,7 @@ public/
 ```
 
 - A page is made only of `layouts/` and `components/`; `components/` holds every HTML element and
-  class, and takes every value from `lume-tokens`.
+  class, styled in its own scoped `<style>`, and takes every value from `lume-tokens`.
 - The pages are written to work without JavaScript, since none ships: links, and nothing else.
 - Designed for phones first, since the privacy policy is opened from a catalogue on a phone;
   desktops get the same pages, the text at most 72 characters wide.
