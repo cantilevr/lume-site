@@ -38,7 +38,7 @@ named exports only (except the config files and Astro's own files, which export 
   declares a custom property (`property-disallowed-list`), and every `var(--...)` names one in
   `@cantilevr/lume-tokens`' `tokens.css`, with no fallback
   (`stylelint-value-no-unknown-custom-properties`).
-- A media query names the tokens' breakpoint, `@media (--breakpoint-md)`: a literal width such as
+- A width in a media query is the tokens' breakpoint, `@media (--breakpoint-md)`: a literal width such as
   `(min-width: 40em)` fails, since its unit does (`unit-allowed-list`); a name not in `tokens.css`
   fails (`no-unknown-custom-media`, reading it through `referenceFiles`); and no style declares a
   `@custom-media` (`at-rule-disallowed-list`).
