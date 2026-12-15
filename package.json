@@ -9,7 +9,10 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint": "eslint .; e=$?; stylelint \"src/**/*.{css,astro}\" && exit $e",
-    "typecheck": "astro check"
+    "typecheck": "astro check",
+    "preview": "wrangler pages dev dist",
+    "test": "vitest run --passWithNoTests",
+    "e2e": "playwright test"
   },
   "packageManager": "pnpm@12.23.0",
   "engines": {
@@ -23,6 +26,7 @@
   "devDependencies": {
     "@astrojs/check": "0.9.12",
     "@eslint/js": "10.0.1",
+    "@playwright/test": "1.66.0",
     "@types/node": "24.19.5",
     "eslint": "10.17.0",
     "eslint-plugin-astro": "3.2.3",
@@ -35,6 +39,8 @@
     "stylelint-declaration-strict-value": "1.13.0",
     "stylelint-value-no-unknown-custom-properties": "6.1.1",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.74.0"
+    "typescript-eslint": "8.74.0",
+    "vitest": "5.1.2",
+    "wrangler": "4.173.1"
   }
 }

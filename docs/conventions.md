@@ -49,10 +49,12 @@ version in a pull request of its own, the rest in the weekly group.
 
 ## CI
 
-Every pull request runs the format check, lint, the type check (`astro check`), the tests, commitlint
-and the build, in `check.yml`'s `check` job, and the end-to-end tests in its `e2e` job, against the
-built site served by `wrangler pages dev`, so the redirect and `_headers` run as Cloudflare runs them.
-A pull request that changes `renovate.json` also runs `renovate-config-validator`.
+Every pull request runs the format check, lint, the type check (`astro check`), the tests and the
+build, in `check.yml`'s `check` job, and the end-to-end tests in its `e2e` job, against the built site
+served by `wrangler pages dev`, so the redirect and `_headers` run as Cloudflare runs them.
+`commitlint.yml` checks its commits and its title, again when the title is edited, since the title
+becomes the squashed commit. A pull request that changes `renovate.json` also runs
+`renovate-config-validator`.
 
 ## Versions
 
@@ -95,5 +97,6 @@ Cloudflare sends HSTS for the domain.
 ## Locally
 
 `pnpm dev` runs Astro's dev server; `/` there shows the redirect's choice only through
-`pnpm preview`, which runs `wrangler pages dev` over the build. `PACKAGES_READ_TOKEN` goes in
+`pnpm preview`, which runs `wrangler pages dev` over the build. `pnpm test` runs Vitest; `pnpm e2e`
+runs Playwright against `pnpm preview`, after `pnpm build`. `PACKAGES_READ_TOKEN` goes in
 `.env.local`, which git ignores; `.env.local.example` lists it, empty.

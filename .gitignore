@@ -3,3 +3,5 @@ dist
 .astro
 *.local
 .DS_Store
+test-results
+.wrangler
