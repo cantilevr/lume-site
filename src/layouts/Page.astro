@@ -1,37 +1,46 @@
 ---
 import "../styles/global.css";
+import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import { htmlLang, type Lang, langs, restOf } from "../i18n";
 
+// With no language, the not-found page: both languages at once, no address of its own, not indexed.
 type Props = {
-  lang: Lang;
+  lang?: Lang;
   title: string;
   description?: string;
 };
 
 const { lang, title, description } = Astro.props;
-const rest = restOf(lang, Astro.url.pathname);
+const rest = lang ? restOf(lang, Astro.url.pathname) : "";
 const address = (l: Lang) => new URL(`/${l}/${rest}`, Astro.site).href;
 const xDefault = new URL(rest === "" ? "/" : `/pt/${rest}`, Astro.site).href;
 ---
 
-<html lang={htmlLang[lang]}>
+<html lang={htmlLang[lang ?? "pt"]}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
-    <link rel="canonical" href={address(lang)} />
-    {langs.map((l) => (
-      <link rel="alternate" hreflang={l} href={address(l)} />
-    ))}
-    <link rel="alternate" hreflang="x-default" href={xDefault} />
+    {lang ? (
+      <>
+        <link rel="canonical" href={address(lang)} />
+        {langs.map((l) => (
+          <link rel="alternate" hreflang={l} href={address(l)} />
+        ))}
+        <link rel="alternate" hreflang="x-default" href={xDefault} />
+      </>
+    ) : (
+      <meta name="robots" content="noindex" />
+    )}
   </head>
   <body>
     <SiteHeader lang={lang} rest={rest} />
     <main>
       <slot />
     </main>
+    {lang && <SiteFooter lang={lang} />}
   </body>
 </html>
 

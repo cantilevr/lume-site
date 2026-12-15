@@ -41,7 +41,7 @@ for (const { path, sections, services } of agreements) {
   test(`${path} links the list of services`, async ({ page }) => {
     await page.goto(path);
 
-    await page.getByRole("link", { name: services }).click();
+    await page.getByRole("main").getByRole("link", { name: services }).click();
     await expect(page).toHaveURL(path.replace("data-processing-agreement", "services"));
   });
 }

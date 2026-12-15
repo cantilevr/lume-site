@@ -1,0 +1,47 @@
+---
+import { type Lang, legalTexts, words } from "../i18n";
+
+type Props = { lang: Lang };
+
+const { lang } = Astro.props;
+const t = words[lang];
+---
+
+<hr />
+<h2>{t.legal}</h2>
+<ul>
+  {legalTexts.map(({ slug, name }) => (
+    <li>
+      <a href={`/${lang}/${slug}`}>{t[name]}</a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  hr {
+    margin: 0;
+    border: none;
+    border-block-start: var(--default-border-width) solid var(--border);
+  }
+
+  h2 {
+    margin: 0;
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    color: inherit;
+    text-underline-offset: var(--spacing-1);
+  }
+</style>

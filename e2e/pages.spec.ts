@@ -54,3 +54,19 @@ for (const { path } of texts) {
     );
   });
 }
+
+for (const { path } of pages) {
+  test(`${path}'s footer links the four texts in its language and the contact`, async ({
+    page,
+  }) => {
+    await page.goto(path);
+    const footer = page.getByRole("contentinfo");
+    const lang = path.slice(1, 3);
+
+    await expect(footer.getByRole("navigation").getByRole("link")).toHaveCount(4);
+    for (const slug of ["terms", "privacy", "data-processing-agreement", "services"]) {
+      await expect(footer.locator(`a[href="/${lang}/${slug}"]`)).toHaveCount(1);
+    }
+    await expect(footer.locator('a[href="mailto:privacidade@lumeserve.com"]')).toHaveCount(1);
+  });
+}

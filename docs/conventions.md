@@ -99,6 +99,10 @@ What Astro's default build supports. The end-to-end tests run in Chromium and We
 
 Cloudflare sends HSTS for the domain.
 
+Pages applies `_headers` only to the files it serves, not to a Function's answer, so the root's
+redirect carries none of these: a 302 with no body has nothing for them to protect, and repeating
+them in `functions/index.ts` would be a second place to keep in step.
+
 ## Locally
 
 `pnpm dev` runs Astro's dev server; `/` there shows the redirect's choice only through

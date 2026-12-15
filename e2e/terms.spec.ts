@@ -53,14 +53,14 @@ for (const { path, sections, agreement, privacy } of terms) {
   test(`${path} links the data processing agreement`, async ({ page }) => {
     await page.goto(path);
 
-    await page.getByRole("link", { name: agreement }).click();
+    await page.getByRole("main").getByRole("link", { name: agreement }).click();
     await expect(page).toHaveURL(path.replace("terms", "data-processing-agreement"));
   });
 
   test(`${path} links the privacy policy`, async ({ page }) => {
     await page.goto(path);
 
-    await page.getByRole("link", { name: privacy }).click();
+    await page.getByRole("main").getByRole("link", { name: privacy }).click();
     await expect(page).toHaveURL(path.replace("terms", "privacy"));
   });
 }

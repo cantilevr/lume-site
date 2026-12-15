@@ -16,3 +16,12 @@ export const formatDate = (lang: Lang, date: Date) =>
 // a built `services.html` without its extension.
 export const restOf = (lang: Lang, pathname: string) =>
   pathname.slice(`/${lang}/`.length).replace(/\.html$/, "");
+
+// The four legal texts, by slug and the word that names them, in the order the home and the footer
+// list them.
+export const legalTexts = [
+  { slug: "terms", name: "terms" },
+  { slug: "privacy", name: "privacy" },
+  { slug: "data-processing-agreement", name: "dataProcessingAgreement" },
+  { slug: "services", name: "services" },
+] as const satisfies readonly { slug: string; name: keyof typeof pt }[];
