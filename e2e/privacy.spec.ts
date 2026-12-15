@@ -13,6 +13,7 @@ const policies = [
       "Alterações",
     ],
     services: "lista de serviços",
+    agreement: "acordo de tratamento de dados",
     device: ["Nome", "Onde", "Durante quanto tempo", "Para quê"],
     place: "O lugar no catálogo",
   },
@@ -28,12 +29,13 @@ const policies = [
       "Changes",
     ],
     services: "list of services",
+    agreement: "data processing agreement",
     device: ["Name", "Where", "How long", "What for"],
     place: "The place in the catalogue",
   },
 ];
 
-for (const { path, sections, services, device, place } of policies) {
+for (const { path, sections, services, agreement, device, place } of policies) {
   test(`${path} has each of its sections`, async ({ page }) => {
     await page.goto(path);
 
@@ -48,6 +50,13 @@ for (const { path, sections, services, device, place } of policies) {
     );
     await page.getByRole("link", { name: services }).click();
     await expect(page).toHaveURL(path.replace("privacy", "services"));
+  });
+
+  test(`${path} links the data processing agreement`, async ({ page }) => {
+    await page.goto(path);
+
+    await page.getByRole("link", { name: agreement }).click();
+    await expect(page).toHaveURL(path.replace("privacy", "data-processing-agreement"));
   });
 
   test(`${path} lists what's kept on the device`, async ({ page }) => {

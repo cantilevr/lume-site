@@ -10,7 +10,7 @@ Made of `LegalText`, from `src/content/legal/{pt,en}/privacy.md` (see `patterns/
 
 An introduction: lume is the controller for its customers' data and for the people who browse their
 public pages; what a customer keeps about its own customers and staff is the data processing
-agreement's. Then, each a `##` section:
+agreement's, linked. Then, each a `##` section:
 
 | Section | Holds, from doc-20 |
 |---|---|
