@@ -1,0 +1,58 @@
+import { expect, test } from "@playwright/test";
+
+const terms = [
+  {
+    path: "/pt/terms",
+    sections: [
+      "Quem somos",
+      "Quem pode usar o lume",
+      "O que fornecemos",
+      "As obrigações do cliente",
+      "Dados pessoais",
+      "Responsabilidade",
+      "Fim do contrato",
+      "Alterações",
+      "Lei aplicável",
+    ],
+    agreement: "acordo de tratamento de dados",
+    privacy: "política de privacidade",
+  },
+  {
+    path: "/en/terms",
+    sections: [
+      "Who we are",
+      "Who may use lume",
+      "What we provide",
+      "The customer’s obligations",
+      "Personal data",
+      "Liability",
+      "Ending the contract",
+      "Changes",
+      "The law that applies",
+    ],
+    agreement: "data processing agreement",
+    privacy: "privacy policy",
+  },
+];
+
+for (const { path, sections, agreement, privacy } of terms) {
+  test(`${path} has each of its sections`, async ({ page }) => {
+    await page.goto(path);
+
+    await expect(page.getByRole("heading", { level: 2 })).toHaveText(sections);
+  });
+
+  test(`${path} links the data processing agreement`, async ({ page }) => {
+    await page.goto(path);
+
+    await page.getByRole("link", { name: agreement }).click();
+    await expect(page).toHaveURL(path.replace("terms", "data-processing-agreement"));
+  });
+
+  test(`${path} links the privacy policy`, async ({ page }) => {
+    await page.goto(path);
+
+    await page.getByRole("link", { name: privacy }).click();
+    await expect(page).toHaveURL(path.replace("terms", "privacy"));
+  });
+}
