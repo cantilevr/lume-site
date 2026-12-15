@@ -4,7 +4,7 @@ description: What lume does with the personal data of its customers and of the p
 updated: 2026-12-15
 ---
 
-This policy says what lume does with the personal data of its customers (the people who use Console) and of the people who browse its customers' public pages, such as a seller's catalogue. For this data, we are the controller. The data a customer keeps in lume about its own customers and staff is the customer's, and the data processing agreement governs it.
+This policy says what lume does with the personal data of its customers (the people who use Console) and of the people who browse its customers' public pages, such as a seller's catalogue. For this data, we are the controller. The data a customer keeps in lume about its own customers and staff is the customer's, and the [data processing agreement](data-processing-agreement) governs it.
 
 ## Who we are
 

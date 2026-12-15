@@ -4,7 +4,7 @@ description: O que o lume faz com os dados pessoais dos seus clientes e de quem 
 updated: 2026-12-15
 ---
 
-Esta política diz o que o lume faz com os dados pessoais dos seus clientes (quem usa o Console) e de quem visita as páginas públicas dos clientes, como o catálogo de um vendedor. Quanto a estes dados, somos o responsável pelo tratamento. Os dados que um cliente guarda no lume sobre os seus próprios clientes e a sua equipa são dele, e regem-se pelo acordo de tratamento de dados.
+Esta política diz o que o lume faz com os dados pessoais dos seus clientes (quem usa o Console) e de quem visita as páginas públicas dos clientes, como o catálogo de um vendedor. Quanto a estes dados, somos o responsável pelo tratamento. Os dados que um cliente guarda no lume sobre os seus próprios clientes e a sua equipa são dele, e regem-se pelo [acordo de tratamento de dados](data-processing-agreement).
 
 ## Quem somos
 

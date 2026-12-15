@@ -5,6 +5,8 @@ export const pages = [
   { path: "/en/services", lang: "en-GB" },
   { path: "/pt/privacy", lang: "pt-PT" },
   { path: "/en/privacy", lang: "en-GB" },
+  { path: "/pt/data-processing-agreement", lang: "pt-PT" },
+  { path: "/en/data-processing-agreement", lang: "en-GB" },
 ];
 
 // The legal texts: every page but the homes.
