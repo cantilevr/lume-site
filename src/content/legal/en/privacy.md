@@ -16,25 +16,24 @@ We hold only what we need to give you lume:
 
 | Data | Whose | What for | Legal basis |
 | --- | --- | --- | --- |
-| Name, email, and the sessions signed in, with each one's browser | Customers | Signing in to Console | Performing the contract |
-| The name and email of whoever a customer invites to its account, given by that customer | Whoever is invited | Sending the invitation, and giving them access to the account | The customer's legitimate interest, and ours, in the customer working with its team |
+| Name, email and the sessions signed in, with each one's browser | Customers | Signing in to Console, and the invitation that opens your account | Performing the contract |
 | The business's details: name, logo, address, WhatsApp contact | Customers | Shown publicly to buyers; personal data when the customer is a sole trader | Performing the contract |
 | IP address, browser | Whoever opens a customer's public page | Serving the pages; kept only in Cloudflare's own retention, never in our logs or our error reports | Our legitimate interest in serving the pages and protecting them |
 | Your email address and your message, if you write to us | Whoever writes to us | Answering you | Our legitimate interest in answering you |
+
+Without a name and an email, we can't open an account; nothing else is required. We make no automated decisions about you, and no profiles.
 
 ## How long
 
 | Data | Kept |
 | --- | --- |
-| The account, with whoever was invited to it, and the business's details | While the account is open; deleted 30 days after it closes |
+| The account and the business's details | While the account is open; deleted 30 days after it closes |
 | Sessions, with each one's browser | 30 days after the session ends |
 | Sign-in links, sent by email | A day after being used, cancelled or expired |
 | The email you write to us | As long as we need it to answer you |
 | Backups | 7 days, so what we delete is gone from them within a week |
 
 The IP address and browser of whoever opens a public page are kept only as long as Cloudflare keeps them.
-
-Without a name and an email, we can't open an account; nothing else is required. We make no automated decisions about you, and no profiles.
 
 ## Who receives it
 
