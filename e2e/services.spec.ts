@@ -45,12 +45,3 @@ for (const { path, head, places } of lists) {
     }
   });
 }
-
-test("/en/services says the Portuguese text prevails; /pt/services doesn't", async ({ page }) => {
-  await page.goto("/en/services");
-  await expect(page.getByText("the Portuguese text prevails")).toBeVisible();
-
-  await page.goto("/pt/services");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Lista de serviços");
-  await expect(page.getByText(/prevalece|prevails/)).toHaveCount(0);
-});

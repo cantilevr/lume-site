@@ -23,12 +23,15 @@ Portuguese and English. What each must hold is in `lume-backlog`'s Legal and com
 - **Tables** are Markdown tables. A rehype plugin, `src/content/tables.ts`, puts each in a box that
   scrolls sideways within itself and can take the keyboard's focus to scroll; Astro's `unified()`
   Markdown processor runs it, and the provider's remark plugin.
-- **Who lume is, in one place:** `src/provider.ts` holds the provider's name, tax number (NIF), postal
-  address and contact address, which every text and the footer read, written in the Markdown as
-  `{provider.name}` and the like, through a remark plugin, `src/content/provider.ts`, so changing the
-  provider, when lume's company is set up, is one file and a new `updated`. Its values are the user's,
-  given in the task that writes them; they're never guessed. Until the company exists, the provider is
-  the user as a natural person (doc-20, The company).
+- **Who lume is, in one place:** `src/provider.ts` holds the provider's name and contact address,
+  which every text and the footer read. Its tax number (NIF) and postal address join them once lume's
+  company exists; a natural person's aren't published. A text writes them as `{provider.name}` and the
+  like, in its words or its links' addresses (`mailto:{provider.contact}`); a remark plugin,
+  `src/content/provider.ts`, fills them in and fails the build on a field the provider doesn't have.
+  Changing the provider, when lume's company is set up, is one file and a new `updated` in every text:
+  Astro caches a rendered text until its file changes, and the plugin's values don't count. Its values
+  are the user's, given in the task that writes them; they're never guessed. Until the company exists,
+  the provider is the user as a natural person (doc-20, The company).
 - **Links between texts** are written as the slug, `[list of services](services)`, and resolve within
   the text's own language.
 - **The record of past versions is git:** each change is a commit, with the text's new `updated`; no

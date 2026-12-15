@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { pages } from "./site";
+import { pages, texts } from "./site";
 
 for (const { path, lang } of pages) {
   test(`${path} opens in its language`, async ({ page }) => {
@@ -32,5 +32,25 @@ for (const { path, lang } of pages) {
       .click();
 
     await expect(page).toHaveURL(path.replace(/^\/(pt|en)\//, `/${other}/`));
+  });
+}
+
+for (const { path } of texts) {
+  test(`${path} shows the date it last changed`, async ({ page }) => {
+    await page.goto(path);
+
+    await expect(
+      page.getByText(
+        /^(Última atualização: \d{1,2} de \p{L}+ de|Last updated \d{1,2} \p{L}+) \d{4}$/u,
+      ),
+    ).toBeVisible();
+  });
+
+  test(`${path} says the Portuguese text prevails only in English`, async ({ page }) => {
+    await page.goto(path);
+
+    await expect(page.getByText("the Portuguese text prevails")).toHaveCount(
+      path.startsWith("/en/") ? 1 : 0,
+    );
   });
 }
