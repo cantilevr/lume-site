@@ -6,7 +6,7 @@ where a static site with no JavaScript in the browser differs. What every lume r
 
 | Piece | Choice |
 |---|---|
-| Runtime and packages | Node 24 LTS, pnpm |
+| Runtime and packages | Node 26 LTS, pnpm |
 | Language | TypeScript, `strict` |
 | Site | Astro, static output (`output: 'static'`), with no client-side JavaScript: no island, no `<script>` |
 | Texts | Markdown, Astro's content collections, rendered by the `unified()` processor from `@astrojs/markdown-remark`, for its remark and rehype plugins (see `patterns/texts.md`) |
