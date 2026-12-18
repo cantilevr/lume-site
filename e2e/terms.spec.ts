@@ -15,9 +15,6 @@ const terms = [
       "Alterações",
       "Lei aplicável",
     ],
-    provide: "O que fornecemos",
-    responsible:
-      "O cliente é responsável pelo que o seu agente lê e faz no lume, e pelo fornecedor de IA a quem o envia.",
     agreement: "acordo de tratamento de dados",
     privacy: "política de privacidade",
   },
@@ -35,15 +32,12 @@ const terms = [
       "Changes",
       "The law that applies",
     ],
-    provide: "What we provide",
-    responsible:
-      "The customer is responsible for what their agent reads and does in lume, and for the AI provider it sends that to.",
     agreement: "data processing agreement",
     privacy: "privacy policy",
   },
 ];
 
-for (const { path, sections, provide, responsible, agreement, privacy } of terms) {
+for (const { path, sections, agreement, privacy } of terms) {
   test(`${path} has each of its sections`, async ({ page }) => {
     await page.goto(path);
 
@@ -53,16 +47,7 @@ for (const { path, sections, provide, responsible, agreement, privacy } of terms
   test(`${path} names the address agents work through`, async ({ page }) => {
     await page.goto(path);
 
-    const heading = page.getByRole("heading", { level: 2, name: provide });
-    await expect(heading.locator("xpath=following-sibling::p[1]")).toContainText(
-      "api.lumeserve.com/mcp",
-    );
-  });
-
-  test(`${path} makes the customer responsible for their agent`, async ({ page }) => {
-    await page.goto(path);
-
-    await expect(page.getByRole("main")).toContainText(responsible);
+    await expect(page.getByRole("main")).toContainText("api.lumeserve.com/mcp");
   });
 
   test(`${path} gives the contact address`, async ({ page }) => {

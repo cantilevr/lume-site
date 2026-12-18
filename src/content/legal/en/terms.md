@@ -16,7 +16,7 @@ lume is only for businesses and sole traders, in the course of their business. I
 
 ## What we provide
 
-We provide Console, where the customer manages their account, and the products turned on for that account, such as Cellar: a wine seller's catalogue, shared online with buyers. We also provide `api.lumeserve.com/mcp`, the address through which the customer's own AI agents work in lume. lume is free while it's being tested.
+We provide Console, where the customer manages their account, and the products turned on for that account, such as Cellar: a wine seller's catalogue, shared online with buyers. We also provide api.lumeserve.com/mcp, the address through which the customer's own AI agents work in lume. lume is free while it's being tested.
 
 ## The customer's obligations
 

@@ -16,7 +16,7 @@ O lume é apenas para empresas e empresários em nome individual, no âmbito da 
 
 ## O que fornecemos
 
-Fornecemos o Console, onde o cliente gere a sua conta, e os produtos ativados nessa conta, como o Cellar: o catálogo de um vendedor de vinhos, partilhado online com os compradores. Fornecemos ainda `api.lumeserve.com/mcp`, o endereço através do qual os próprios agentes de IA do cliente trabalham no lume. O lume é gratuito enquanto está a ser testado.
+Fornecemos o Console, onde o cliente gere a sua conta, e os produtos ativados nessa conta, como o Cellar: o catálogo de um vendedor de vinhos, partilhado online com os compradores. Fornecemos ainda api.lumeserve.com/mcp, o endereço através do qual os próprios agentes de IA do cliente trabalham no lume. O lume é gratuito enquanto está a ser testado.
 
 ## As obrigações do cliente
 
