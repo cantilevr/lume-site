@@ -1,7 +1,7 @@
 ---
 title: Terms of service
 description: The contract between lume and each business or sole trader that uses it.
-updated: 2026-12-15
+updated: 2026-12-18
 ---
 
 These terms are the contract between lume and each customer: the business, or sole trader, that uses lume. The customer accepts them by using lume; Console's sign-in says so, and links them.
@@ -16,7 +16,7 @@ lume is only for businesses and sole traders, in the course of their business. I
 
 ## What we provide
 
-We provide Console, where the customer manages their account, and the products turned on for that account, such as Cellar: a wine seller's catalogue, shared online with buyers. lume is free while it's being tested.
+We provide Console, where the customer manages their account, and the products turned on for that account, such as Cellar: a wine seller's catalogue, shared online with buyers. We also provide api.lumeserve.com/mcp, the address through which the customer's own AI agents work in lume. lume is free while it's being tested.
 
 ## The customer's obligations
 
@@ -26,6 +26,12 @@ The customer:
 - Never sells or makes alcoholic drinks available to anyone under 18, as required by Decree-Law 50/2013, as amended.
 - Makes sure what they publish about alcoholic drinks complies with the Advertising Code's rules on alcohol (Código da Publicidade, article 17): for instance, it isn't aimed at minors and doesn't encourage drinking too much.
 - Lets only their own people sign in to their account.
+
+## The customer's agents
+
+An owner may connect their own AI agent to an account, from Console. The agent acts as the person who connected it, with what their role allows in that account, until it's disconnected in Console's settings.
+
+The customer is responsible for what their agent reads and does in lume, and for the AI provider it sends that to. That provider is the customer's choice, and isn't one of lume's services.
 
 ## Personal data
 

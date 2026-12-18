@@ -8,6 +8,7 @@ const terms = [
       "Quem pode usar o lume",
       "O que fornecemos",
       "As obrigações do cliente",
+      "Os agentes do cliente",
       "Dados pessoais",
       "Responsabilidade",
       "Fim do contrato",
@@ -24,6 +25,7 @@ const terms = [
       "Who may use lume",
       "What we provide",
       "The customer’s obligations",
+      "The customer’s agents",
       "Personal data",
       "Liability",
       "Ending the contract",
@@ -40,6 +42,12 @@ for (const { path, sections, agreement, privacy } of terms) {
     await page.goto(path);
 
     await expect(page.getByRole("heading", { level: 2 })).toHaveText(sections);
+  });
+
+  test(`${path} names the address agents work through`, async ({ page }) => {
+    await page.goto(path);
+
+    await expect(page.getByRole("main")).toContainText("api.lumeserve.com/mcp");
   });
 
   test(`${path} gives the contact address`, async ({ page }) => {
