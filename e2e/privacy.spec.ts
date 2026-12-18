@@ -43,7 +43,18 @@ const policies = [
   },
 ];
 
-for (const { path, sections, services, agreement, device, place } of policies) {
+for (const {
+  path,
+  sections,
+  services,
+  agreement,
+  device,
+  place,
+  held,
+  contract,
+  interest,
+  kept,
+} of policies) {
   test(`${path} has each of its sections`, async ({ page }) => {
     await page.goto(path);
 
@@ -84,9 +95,7 @@ for (const { path, sections, services, agreement, device, place } of policies) {
     await expect(names.filter({ hasText: "lume_session" })).toContainText("lumeserve.com");
     await expect(names.filter({ hasText: "lume_lang" })).toContainText(/6 (meses|months)/);
   });
-}
 
-for (const { path, held, contract, interest, kept } of policies) {
   test(`${path} gives each kind of data it holds its legal basis`, async ({ page }) => {
     await page.goto(path);
     const table = page
@@ -113,7 +122,7 @@ for (const { path, held, contract, interest, kept } of policies) {
       .filter({ has: page.getByRole("columnheader", { name: kept[1], exact: true }) });
 
     await expect(table.getByRole("columnheader")).toHaveText(kept);
-    // Account, sessions, sign-in links, agents, their requests and tokens, counted IPs, mail, backups.
-    await expect(table.getByRole("row").filter({ has: page.getByRole("cell") })).toHaveCount(8);
+    // Account, sessions, sign-in links, agents, their tokens, their requests, counted IPs, mail, backups.
+    await expect(table.getByRole("row").filter({ has: page.getByRole("cell") })).toHaveCount(9);
   });
 }
