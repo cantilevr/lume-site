@@ -1,7 +1,7 @@
 ---
 title: Privacy policy
 description: What lume does with the personal data of its customers and of the people who browse its customers' public pages.
-updated: 2026-12-15
+updated: 2026-12-18
 ---
 
 This policy says what lume does with the personal data of its customers (the people who use Console) and of the people who browse its customers' public pages, such as a seller's catalogue. For this data, we are the controller. The data a customer keeps in lume about its own customers and staff is the customer's, and the [data processing agreement](data-processing-agreement) governs it.
@@ -20,6 +20,8 @@ We hold only what we need to give you lume:
 | The business's details: name, logo, address, WhatsApp contact | Customers | Shown publicly to buyers; personal data when the customer is a sole trader | Performing the contract |
 | IP address, browser | Whoever opens a customer's public page | Serving the pages; kept only in Cloudflare's own retention, never in our logs or our error reports | Our legitimate interest in serving the pages and protecting them |
 | Your email address and your message, if you write to us | Whoever writes to us | Answering you | Our legitimate interest in answering you |
+| The agents you connect, with when each was connected and last used | Customers | Letting each agent work in lume for whoever connected it | Performing the contract |
+| IP address | Whoever calls lume's API without signing in | Limiting how many calls one address makes; counted only in memory, never stored or logged | Our legitimate interest in protecting lume from too many calls |
 
 Without a name and an email, we can't open an account; nothing else is required. We make no automated decisions about you, and no profiles.
 
@@ -30,6 +32,9 @@ Without a name and an email, we can't open an account; nothing else is required.
 | The account and the business's details | While the account is open; deleted 30 days after it closes |
 | Sessions, with each one's browser | 30 days after the session ends |
 | Sign-in links, sent by email | A day after being used, cancelled or expired |
+| A connected agent | 30 days after it's disconnected, or after 30 days unused |
+| An agent's requests to connect, and its expired tokens | A day |
+| An IP address counted against the limits | Two minutes after its last call; two hours after it last registered an agent |
 | The email you write to us | As long as we need it to answer you |
 | Backups | 7 days, so what we delete is gone from them within a week |
 

@@ -1,7 +1,7 @@
 ---
 title: Política de privacidade
 description: O que o lume faz com os dados pessoais dos seus clientes e de quem visita as páginas públicas dos clientes.
-updated: 2026-12-15
+updated: 2026-12-18
 ---
 
 Esta política diz o que o lume faz com os dados pessoais dos seus clientes (quem usa o Console) e de quem visita as páginas públicas dos clientes, como o catálogo de um vendedor. Quanto a estes dados, somos o responsável pelo tratamento. Os dados que um cliente guarda no lume sobre os seus próprios clientes e a sua equipa são dele, e regem-se pelo [acordo de tratamento de dados](data-processing-agreement).
@@ -20,6 +20,8 @@ Guardamos apenas aquilo de que precisamos para lhe dar o lume:
 | Os dados do negócio: nome, logótipo, morada, contacto de WhatsApp | Clientes | Mostrados publicamente aos compradores; são dados pessoais quando o cliente é um empresário em nome individual | A execução do contrato |
 | Endereço IP, navegador | Quem abre a página pública de um cliente | Servir as páginas; ficam apenas na retenção da própria Cloudflare, nunca nos nossos registos nem nos nossos relatórios de erros | O nosso interesse legítimo em servir as páginas e protegê-las |
 | O seu endereço de email e a sua mensagem, se nos escrever | Quem nos escreve | Responder-lhe | O nosso interesse legítimo em lhe responder |
+| Os agentes que liga, com quando cada um foi ligado e usado pela última vez | Clientes | Deixar cada agente trabalhar no lume por quem o ligou | A execução do contrato |
+| Endereço IP | Quem chama a API do lume sem ter sessão iniciada | Limitar quantas chamadas faz um mesmo endereço; contado apenas em memória, nunca guardado nem registado | O nosso interesse legítimo em proteger o lume de chamadas a mais |
 
 Sem um nome e um email, não podemos criar uma conta; nada mais é obrigatório. Não tomamos decisões automatizadas sobre si, nem definimos perfis.
 
@@ -30,6 +32,9 @@ Sem um nome e um email, não podemos criar uma conta; nada mais é obrigatório.
 | A conta e os dados do negócio | Enquanto a conta estiver aberta; apagados 30 dias depois de fechar |
 | As sessões, com o navegador de cada uma | 30 dias depois de a sessão terminar |
 | As ligações para entrar, enviadas por email | Um dia depois de usadas, canceladas ou expiradas |
+| Um agente ligado | 30 dias depois de ser desligado, ou de 30 dias sem ser usado |
+| Os pedidos de um agente para se ligar, e os seus tokens expirados | Um dia |
+| Um endereço IP contado para os limites | Dois minutos depois da sua última chamada; duas horas depois de ter registado um agente pela última vez |
 | O email que nos escreve | Enquanto for preciso para lhe responder |
 | As cópias de segurança | 7 dias, por isso o que apagamos desaparece delas dentro de uma semana |
 

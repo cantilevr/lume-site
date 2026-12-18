@@ -16,6 +16,10 @@ const policies = [
     agreement: "acordo de tratamento de dados",
     device: ["Nome", "Onde", "Durante quanto tempo", "Para quê"],
     place: "O lugar no catálogo",
+    held: ["Dados", "De quem", "Para quê", "Base legal"],
+    contract: /^A execução do contrato$/,
+    interest: /^O nosso interesse legítimo/,
+    kept: ["Dados", "Guardados"],
   },
   {
     path: "/en/privacy",
@@ -32,6 +36,10 @@ const policies = [
     agreement: "data processing agreement",
     device: ["Name", "Where", "How long", "What for"],
     place: "The place in the catalogue",
+    held: ["Data", "Whose", "What for", "Legal basis"],
+    contract: /^Performing the contract$/,
+    interest: /^Our legitimate interest/,
+    kept: ["Data", "Kept"],
   },
 ];
 
@@ -75,5 +83,37 @@ for (const { path, sections, services, agreement, device, place } of policies) {
     ]);
     await expect(names.filter({ hasText: "lume_session" })).toContainText("lumeserve.com");
     await expect(names.filter({ hasText: "lume_lang" })).toContainText(/6 (meses|months)/);
+  });
+}
+
+for (const { path, held, contract, interest, kept } of policies) {
+  test(`${path} gives each kind of data it holds its legal basis`, async ({ page }) => {
+    await page.goto(path);
+    const table = page
+      .getByRole("table")
+      .filter({ has: page.getByRole("columnheader", { name: held[3] }) });
+
+    await expect(table.getByRole("columnheader")).toHaveText(held);
+    const rows = table.getByRole("row").filter({ has: page.getByRole("cell") });
+    // Account, business, public page's IP, mail to us, agents, the API's counted IP.
+    await expect(rows.locator("td:last-child")).toHaveText([
+      contract,
+      contract,
+      interest,
+      interest,
+      contract,
+      interest,
+    ]);
+  });
+
+  test(`${path} says how long each kind of data is kept`, async ({ page }) => {
+    await page.goto(path);
+    const table = page
+      .getByRole("table")
+      .filter({ has: page.getByRole("columnheader", { name: kept[1], exact: true }) });
+
+    await expect(table.getByRole("columnheader")).toHaveText(kept);
+    // Account, sessions, sign-in links, agents, their requests and tokens, counted IPs, mail, backups.
+    await expect(table.getByRole("row").filter({ has: page.getByRole("cell") })).toHaveCount(8);
   });
 }
