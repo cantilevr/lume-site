@@ -90,10 +90,12 @@ for (const {
       "lume.lastAccount",
       "lume.language",
       "lume_lang",
+      "lume_cart",
       place,
     ]);
     await expect(names.filter({ hasText: "lume_session" })).toContainText("lumeserve.com");
     await expect(names.filter({ hasText: "lume_lang" })).toContainText(/6 (meses|months)/);
+    await expect(names.filter({ hasText: "lume_cart" })).toContainText(/30 (dias|days)/);
   });
 
   test(`${path} gives each kind of data it holds its legal basis`, async ({ page }) => {

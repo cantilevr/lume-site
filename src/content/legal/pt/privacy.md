@@ -1,7 +1,7 @@
 ---
 title: Política de privacidade
 description: O que o lume faz com os dados pessoais dos seus clientes e de quem visita as páginas públicas dos clientes.
-updated: 2026-12-18
+updated: 2026-12-22
 ---
 
 Esta política diz o que o lume faz com os dados pessoais dos seus clientes (quem usa o Console) e de quem visita as páginas públicas dos clientes, como o catálogo de um vendedor. Quanto a estes dados, somos o responsável pelo tratamento. Os dados que um cliente guarda no lume sobre os seus próprios clientes e a sua equipa são dele, e regem-se pelo [acordo de tratamento de dados](data-processing-agreement).
@@ -56,6 +56,7 @@ Nada disto pede o seu consentimento: cada um é necessário para o que nos pediu
 | `lume.lastAccount` | O armazenamento do navegador, no Console | Até terminar a sessão, ou o apagar | Abrir o Console na última conta que usou |
 | `lume.language` | O armazenamento do navegador, no Console | Até o apagar | Lembrar o idioma que escolheu |
 | `lume_lang` | Um cookie dos catálogos, em cellar.lumeserve.com | 6 meses | Lembrar o idioma que escolheu; só é criado quando escolhe um |
+| `lume_cart` | Um cookie do catálogo de um vendedor, em cellar.lumeserve.com | 30 dias desde a última alteração | Guardar o carrinho que está a preencher |
 | O lugar no catálogo | O armazenamento do separador, num catálogo | Enquanto o separador estiver aberto | Voltar ao mesmo sítio do catálogo |
 
 ## Os seus direitos
