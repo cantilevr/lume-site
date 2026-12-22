@@ -56,7 +56,7 @@ None of this asks for your consent: each is needed for what you asked of us. Non
 | `lume.lastAccount` | The browser's storage, in Console | Until you sign out, or clear it | Opening Console in the last account you used |
 | `lume.language` | The browser's storage, in Console | Until you clear it | Remembering the language you picked |
 | `lume_lang` | A catalogue cookie, on cellar.lumeserve.com | 6 months | Remembering the language you picked; set only when you pick one |
-| `lume_cart` | A catalogue cookie, for one seller's catalogue on cellar.lumeserve.com | 30 days from its last change | Keeping the cart you're filling in |
+| `lume_cart` | A cookie for one seller's catalogue, on cellar.lumeserve.com | 30 days from its last change | Keeping the cart you're filling in |
 | The place in the catalogue | The tab's storage, in a catalogue | While the tab is open | Going back to the same place in the catalogue |
 
 ## Your rights
