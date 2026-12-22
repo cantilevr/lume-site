@@ -1,7 +1,7 @@
 ---
 title: Privacy policy
 description: What lume does with the personal data of its customers and of the people who browse its customers' public pages.
-updated: 2026-12-18
+updated: 2026-12-22
 ---
 
 This policy says what lume does with the personal data of its customers (the people who use Console) and of the people who browse its customers' public pages, such as a seller's catalogue. For this data, we are the controller. The data a customer keeps in lume about its own customers and staff is the customer's, and the [data processing agreement](data-processing-agreement) governs it.
@@ -56,6 +56,7 @@ None of this asks for your consent: each is needed for what you asked of us. Non
 | `lume.lastAccount` | The browser's storage, in Console | Until you sign out, or clear it | Opening Console in the last account you used |
 | `lume.language` | The browser's storage, in Console | Until you clear it | Remembering the language you picked |
 | `lume_lang` | A catalogue cookie, on cellar.lumeserve.com | 6 months | Remembering the language you picked; set only when you pick one |
+| `lume_cart` | A catalogue cookie, for one seller's catalogue on cellar.lumeserve.com | 30 days from its last change | Keeping the cart you're filling in |
 | The place in the catalogue | The tab's storage, in a catalogue | While the tab is open | Going back to the same place in the catalogue |
 
 ## Your rights
