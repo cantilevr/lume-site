@@ -61,6 +61,11 @@ served by `wrangler pages dev`, so the redirect and `_headers` run as Cloudflare
 becomes the squashed commit. A pull request that changes `renovate.json` also runs
 `renovate-config-validator`.
 
+`.githooks/pre-commit` runs the `check` job's format check, lint, type check and tests before every
+commit, on the whole repo as the commit would hold it: the staged content, copied to a temporary
+folder. It refuses the commit when one fails or when the installed dependencies are out of date, and
+never changes or stages a file. The build and the end-to-end tests stay in CI.
+
 ## Versions
 
 As `lume-console`'s (doc-6, Versions): a patch on every merge into the integration branch, 0.1.0
