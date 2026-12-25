@@ -87,8 +87,8 @@ commit. The same commit carries its previews' checks too, so `scripts/record-dep
 a build that started before the push and a success that names its branch; a failed preview names none,
 so one that starts after the push and fails before production's build ends is taken for it. A commit
 with no release after five minutes fails the workflow and gets no deployment; a build that hasn't
-finished after thirty marks it as an error. After retrying a build in Cloudflare, run the workflow
-again to correct the state.
+finished after thirty marks it as an error. Once a build retried in Cloudflare has finished, run
+the workflow again to correct the state.
 
 The site knows its own address, `https://lumeserve.com`, as Astro's `site`, for canonical addresses
 and the sitemap.
