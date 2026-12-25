@@ -1,9 +1,9 @@
 ---
 import { type CollectionEntry, render } from "astro:content";
-import TextBody from "../components/TextBody.astro";
-import TextHeading from "../components/TextHeading.astro";
-import type { Lang } from "../i18n";
 import Page from "./Page.astro";
+import TextBody from "@/components/TextBody.astro";
+import TextHeading from "@/components/TextHeading.astro";
+import type { Lang } from "@/i18n";
 
 type Props = { lang: Lang; entry: CollectionEntry<"legal"> };
 
