@@ -66,7 +66,8 @@ becomes the squashed commit. A pull request that changes `renovate.json` also ru
 As `lume-console`'s (doc-6, Versions): a patch on every merge into the integration branch, 0.1.0
 first; `version.yml` comments it on the pull request, `release.yml` tags the merge commit `v<version>`
 with a GitHub release. `release.yml` run by hand, given an integration branch, releases its head after
-a rebase onto `main`, with the same rules as Console's. Nothing runs on `main`.
+a rebase onto `main`, with the same rules as Console's. Unlike Console's, a pull request merged
+straight into `main` is released too, so every version Cloudflare Pages deploys has a release.
 
 ## Deploys
 
@@ -78,6 +79,14 @@ Console's does.
 |---|---|---|
 | Production | `lumeserve.com`; `www.lumeserve.com` redirects to it, 301, by a Cloudflare redirect rule | `main`, so a version reaches it when `main` is fast-forwarded (doc-6, Until staging exists) |
 | A pull request | Cloudflare's own preview address | Its branch |
+
+`deployment.yml` runs on every push to `main` and shows it in GitHub as a deployment of the commit's
+release, in the environment `production`: in progress once the commit has its release, then succeeded
+or failed as Cloudflare Pages' build does, read from the "Cloudflare Pages" check it posts on the
+commit. The same commit carries its previews' checks too, so `scripts/record-deployment.sh` takes the
+build that started after the push and is no branch's. A commit with no release after five minutes
+fails the workflow and gets no deployment; a build that hasn't finished after thirty marks it as an
+error.
 
 The site knows its own address, `https://lumeserve.com`, as Astro's `site`, for canonical addresses
 and the sitemap.
