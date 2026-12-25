@@ -17,8 +17,9 @@ for _ in {1..30}; do
 done
 [[ -n $tag ]] || { echo "$sha reached main with no release" >&2; exit 1; }
 
+# Not marked as a production environment: GitHub makes an earlier deployment inactive only when it isn't.
 id=$(jq -n --arg ref "$tag" \
-  '{ref: $ref, environment: "production", production_environment: true, auto_merge: false, required_contexts: []}' |
+  '{ref: $ref, environment: "production", production_environment: false, auto_merge: false, required_contexts: []}' |
   gh api "$repo/deployments" --input - -q .id)
 
 set_state() {
@@ -29,8 +30,9 @@ set_state() {
 set_state in_progress
 trap 'set_state error' ERR
 
-# The commit also has the checks of its branches' previews. Production's build is the one with no check
-# from before the push, and whose result names no branch.
+# The commit also has the checks of its branches' previews: a build with a check from before the push is
+# one, and so is a success that names its branch. A success comes before a failure, so that running this
+# again after a build is retried in Cloudflare corrects the state.
 for _ in {1..180}; do
   build=$(gh api "$repo/commits/$sha/check-runs?check_name=Cloudflare%20Pages&filter=all&per_page=100" |
     jq -r --argjson pushed_at "$pushed_at" '
@@ -38,7 +40,7 @@ for _ in {1..180}; do
         | select(all(.started_at | fromdateiso8601 >= $pushed_at))
         | .[]
         | select(.status == "completed" and (.output.summary // "" | contains("Branch Preview URL") | not))]
-      | sort_by(.started_at)[0] // empty
+      | sort_by(.conclusion == "success", .started_at)[-1] // empty
       | "\(.conclusion) \(.details_url)"') || build=
   if [[ -n $build ]]; then
     state=failure
