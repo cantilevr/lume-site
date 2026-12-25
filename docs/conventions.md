@@ -64,7 +64,8 @@ becomes the squashed commit. A pull request that changes `renovate.json` also ru
 `.githooks/pre-commit` runs the `check` job's format check, lint, type check and tests before every
 commit, on the whole repo as the commit would hold it: the staged content, copied to a temporary
 folder. It refuses the commit when one fails or when the installed dependencies are out of date, and
-never changes or stages a file. The build and the end-to-end tests stay in CI.
+never changes or stages a file. The build and the end-to-end tests stay in CI, and so does refusing a
+`package.json` committed without its `pnpm-lock.yaml`, which CI's install does.
 
 ## Versions
 
