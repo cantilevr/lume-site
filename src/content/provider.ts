@@ -1,4 +1,4 @@
-import { provider } from "../provider";
+import { provider } from "@/provider";
 
 type Node = {
   type: string;

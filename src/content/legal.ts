@@ -1,5 +1,5 @@
 import { getCollection } from "astro:content";
-import { type Lang, langs } from "../i18n";
+import { type Lang, langs } from "@/i18n";
 
 const slugOf = (id: string) => id.slice(id.indexOf("/") + 1);
 

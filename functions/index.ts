@@ -1,4 +1,4 @@
-import type { Lang } from "../src/i18n";
+import type { Lang } from "@/i18n";
 
 // The reader's language: the first of Accept-Language's languages, by its q, that's Portuguese or
 // English in any region; otherwise Portuguese (docs/patterns/language.md).

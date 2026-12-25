@@ -1,5 +1,5 @@
+import { languageFor, onRequest } from "@functions/index";
 import { describe, expect, it } from "vitest";
-import { languageFor, onRequest } from "../functions/index";
 
 describe("the root's language", () => {
   it.each([

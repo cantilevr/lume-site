@@ -45,6 +45,9 @@ named exports only (except the config files and Astro's own files, which export 
 - No `<script>` in any `.astro` file, no `client:` directive, no `set:html` and no `is:raw`
   (`no-restricted-syntax`), so nothing ever ships to the browser; and no `define:vars`, since custom
   properties come from the tokens.
+- An import reaches another folder through an alias, `@/` for `src/` and `@functions/` for `functions/`,
+  and only a file in the same folder through `./`; `..` fails (`no-restricted-imports`). Both are in
+  `tsconfig.json`'s `paths`, which Vitest reads through `resolve.tsconfigPaths`.
 - No code uses an API its library marks deprecated (`@typescript-eslint/no-deprecated`).
 
 ## Renovate

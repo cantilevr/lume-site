@@ -37,6 +37,10 @@ const noClass = {
   selector: "JSXAttribute[name.name=/^class(Name)?$/], JSXAttribute[name.namespace.name='class']",
   message: "A page has no class: its components hold them.",
 };
+const noParentImports = {
+  group: ["..", "../*"],
+  message: "Import across folders with @/ or @functions/.",
+};
 
 export default defineConfig(
   { ignores: ["dist", ".astro", ".wrangler"] },
@@ -65,6 +69,7 @@ export default defineConfig(
       "import-x/no-default-export": "error",
       "simple-import-sort/imports": ["error", { groups: [["^\\u0000", "^node:", "^@?\\w", "^"]] }],
       "simple-import-sort/exports": "error",
+      "no-restricted-imports": ["error", { patterns: [noParentImports] }],
       "no-restricted-syntax": [
         "error",
         noEnum,
