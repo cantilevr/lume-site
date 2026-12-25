@@ -1,8 +1,8 @@
 import { unified } from "@astrojs/markdown-remark";
 import sitemap from "@astrojs/sitemap";
 import { defineConfig } from "astro/config";
-import { fillProvider } from "./src/content/provider";
-import { wrapTables } from "./src/content/tables";
+import { fillProvider } from "@/content/provider";
+import { wrapTables } from "@/content/tables";
 
 export default defineConfig({
   site: "https://lumeserve.com",

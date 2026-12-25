@@ -46,8 +46,9 @@ named exports only (except the config files and Astro's own files, which export 
   (`no-restricted-syntax`), so nothing ever ships to the browser; and no `define:vars`, since custom
   properties come from the tokens.
 - An import reaches another folder through an alias, `@/` for `src/` and `@functions/` for `functions/`,
-  and only a file in the same folder through `./`; `..` fails (`no-restricted-imports`). Both are in
-  `tsconfig.json`'s `paths`, which Vitest reads through `resolve.tsconfigPaths`.
+  and a file in the same folder through `./`. Lint fails only `..` (`no-restricted-imports`); the rest is
+  checked in review. Both aliases are in `tsconfig.json`'s `paths`, which Vitest reads through
+  `resolve.tsconfigPaths`.
 - No code uses an API its library marks deprecated (`@typescript-eslint/no-deprecated`).
 
 ## Renovate
