@@ -76,8 +76,8 @@ never changes or stages a file. The build and the end-to-end tests stay in CI, a
 As `lume-console`'s (doc-6, Versions): a patch on every merge into the integration branch, 0.1.0
 first; `version.yml` comments it on the pull request, `release.yml` tags the merge commit `v<version>`
 with a GitHub release. `release.yml` run by hand, given an integration branch, releases its head after
-a rebase onto `main`, with the same rules as Console's. Unlike Console's, a pull request merged
-straight into `main` is released too, so every version Cloudflare Pages deploys has a release.
+a rebase onto `main`, with the same rules as Console's. A pull request merged straight into
+`main` is released too, so every version Cloudflare Pages deploys has a release.
 
 ## Deploys
 
@@ -91,14 +91,15 @@ Console's does.
 | A pull request | Cloudflare's own preview address | Its branch |
 
 `deployment.yml` runs on every push to `main` and shows it in GitHub as a deployment of the commit's
-release, in the environment `production`: in progress once the commit has its release, then succeeded
-or failed as Cloudflare Pages' build does, read from the "Cloudflare Pages" check it posts on the
-commit. The same commit carries its previews' checks too, so `scripts/record-deployment.sh` leaves out
-a build that started before the push and a success that names its branch; a failed preview names none,
-so one that starts after the push and fails before production's build ends is taken for it. A commit
-with no release after five minutes fails the workflow and gets no deployment; a build that hasn't
-finished after thirty marks it as an error. Once a build retried in Cloudflare has finished, run
-the workflow again to correct the state.
+release, in the environment `production`, linking to that release: in progress once the commit has its
+release, then succeeded or failed as Cloudflare Pages' build does, read from the "Cloudflare Pages"
+check it posts on the commit. The same commit carries its previews' checks too, so
+`scripts/record-deployment.sh` leaves out a success that names its branch and a failure that started
+before the push; a failed preview names none, so one that starts after the push and fails before
+production's build ends is taken for it. A commit with no release after five minutes fails the
+workflow and gets no deployment; a build that hasn't finished after thirty marks it as an error. Once
+a build retried in Cloudflare has finished, run the workflow again to correct the state, unless a
+newer version has been deployed since: the run would show the older one as the latest.
 
 The site knows its own address, `https://lumeserve.com`, as Astro's `site`, for canonical addresses
 and the sitemap.
